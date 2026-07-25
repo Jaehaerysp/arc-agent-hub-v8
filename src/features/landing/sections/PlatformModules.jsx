@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import { Reveal } from '../../../ui/Reveal'
-import { GlassPanel } from '../../../ui/GlassPanel'
-import { SectionHeading } from '../../../ui/SectionHeading'
+import { Reveal } from '../../../components/motion/reveal'
+import { GlassPanel } from '../../../components/ui/glass-panel'
+import { SectionHeading } from '../../../components/ui/section-heading'
 import { IconCheck } from '../../../ui/icons'
 import { PLATFORM_MODULES } from '../landing.data'
 

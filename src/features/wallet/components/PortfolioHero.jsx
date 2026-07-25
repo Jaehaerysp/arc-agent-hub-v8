@@ -1,4 +1,8 @@
-import { HeroCard, Button, Badge, Skeleton } from '../../../ui/design-system'
+import { HeroCard } from '@/components/ui/hero-card'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Skeleton } from '@/components/ui/skeleton'
+import { cn } from '@/lib/utils'
 import { AnimatedCounter } from '../../../ui/AnimatedCounter'
 import { CopyButton } from '../../../ui/CopyButton'
 import { shortAddr } from '../../../lib/format'
@@ -11,6 +15,13 @@ import { NETWORK_LABEL } from '../walletAnalytics'
  * background" per the Mission 8 brief is the drifting gradient defined
  * on `.wv7-hero` in wallet-v7.css — the same ambient-glow language every
  * other v7 HeroCard already uses, kept consistent rather than one-off.
+ *
+ * v9: HeroCard, Button, Badge, Skeleton now come from src/components/ui/
+ * (Tailwind v4 + Motion) instead of the legacy ds-* CSS classes. The
+ * `wv7-hero` / `wv7-hero-fact*` classes and their drift-gradient
+ * animation are untouched — same pattern as MissionControlHero's D-2
+ * migration. AnimatedCounter, CopyButton, and all props from WalletPage
+ * are untouched. See docs/migration/06-tasks.md, task W-1.
  */
 export function PortfolioHero({ account, isArcNetwork, chainId, nativeBalance, anvBalance, balancesLoading, arcExplorer, isConnecting, onConnect, onDisconnect, onSwitchNetwork }) {
   if (!account) {
@@ -83,8 +94,13 @@ export function PortfolioHero({ account, isArcNetwork, chainId, nativeBalance, a
     >
       <div className="wv7-hero-actions">
         <CopyButton value={account} label="Copy Address" />
-        <a href={`${arcExplorer}/address/${account}`} target="_blank" rel="noopener noreferrer" className="ds-btn ds-btn-secondary ds-btn-sm">
-          <span className="ds-btn-label">View on Explorer ↗</span>
+        <a
+          href={`${arcExplorer}/address/${account}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
+        >
+          View on Explorer ↗
         </a>
         {!isArcNetwork && (
           <Button variant="primary" size="sm" onClick={onSwitchNetwork}>

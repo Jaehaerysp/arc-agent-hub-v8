@@ -1,4 +1,6 @@
-import { Grid, MetricCard, Skeleton } from '../../../ui/design-system'
+import { Grid } from '@/components/ui/grid'
+import { MetricCard } from '@/components/ui/metric-card'
+import { Skeleton } from '@/components/ui/skeleton'
 import { formatTokenAmount } from '../../../lib/format'
 import { IconWallet, IconActivity, IconLink, IconShield } from '../../../ui/icons'
 
@@ -7,6 +9,11 @@ import { IconWallet, IconActivity, IconLink, IconShield } from '../../../ui/icon
  * Native (USDC) Balance, Transactions Logged, and Network Health. Every
  * figure is either a balance already read by `useBalances` or a count
  * derived from `wallet.activity` — no new reads.
+ *
+ * v9: Grid, MetricCard, Skeleton now come from src/components/ui/
+ * (Tailwind v4 + Motion) instead of the legacy ds-* CSS classes. Data
+ * and props from WalletPage are untouched. See
+ * docs/migration/06-tasks.md, task W-1.
  */
 export function PortfolioSummary({ anvBalance, nativeBalance, balancesLoading, txCount, isArcNetwork }) {
   const skeleton = <Skeleton width={64} height={26} />

@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
-import { Panel, GlassCard } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { GlassPanel } from '@/components/ui/glass-panel'
 import { JobStatusBadge } from './JobStatusBadge'
 import { shortAddr, formatExpiry, isExpired } from '../../../lib/format'
 import { IconClock } from '../../../ui/icons'
@@ -11,7 +12,7 @@ function JobCard({ job, account, onOpen }) {
   const expired = isExpired(job.expiredAt) && job.status !== 3
 
   return (
-    <GlassCard as="button" type="button" interactive className="jv7-kanban-card" onClick={() => onOpen(job.id)}>
+    <GlassPanel as="button" type="button" interactive className="jv7-kanban-card p-5" onClick={() => onOpen(job.id)}>
       <div className="jv7-kanban-card-top">
         <span className="jv7-kanban-card-id mono">#{job.id}</span>
         <JobStatusBadge status={job.status} label={job.statusLabel} size="sm" />
@@ -32,7 +33,7 @@ function JobCard({ job, account, onOpen }) {
           {expired ? 'Expired' : formatExpiry(job.expiredAt)}
         </div>
       )}
-    </GlassCard>
+    </GlassPanel>
   )
 }
 

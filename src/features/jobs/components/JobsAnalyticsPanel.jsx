@@ -1,4 +1,5 @@
-import { Panel, Grid } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Grid } from '@/components/ui/grid'
 import { formatDuration } from '../jobsAnalytics'
 
 /** Same dependency-free animated-in bar chart pattern as Dashboard v7's MissionAnalytics — draws in once, never re-animates on re-render. */

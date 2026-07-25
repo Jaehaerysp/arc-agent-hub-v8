@@ -1,4 +1,5 @@
-import { Panel, Grid } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Grid } from '@/components/ui/grid'
 
 /** Same dependency-free animated-in bar chart pattern as Jobs v7's JobsAnalyticsPanel — no chart library, pure SVG-free CSS bars. */
 function BarChart({ data, valueKey = 'value', labelKey = 'label', suffix = '' }) {

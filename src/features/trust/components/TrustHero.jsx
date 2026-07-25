@@ -1,4 +1,6 @@
-import { HeroCard, Badge, Skeleton } from '../../../ui/design-system'
+import { HeroCard } from '@/components/ui/hero-card'
+import { Badge } from '@/components/ui/badge'
+import { Skeleton } from '@/components/ui/skeleton'
 import { formatTime } from '../../../lib/format'
 import { computeTrustSummary } from '../trustAnalytics'
 

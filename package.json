@@ -1,7 +1,7 @@
 {
-  "name": "arc-agent-hub-v8",
+  "name": "arc-agent-hub-v9",
   "private": true,
-  "version": "8.0.0",
+  "version": "9.0.0",
   "type": "module",
   "description": "Open-source dashboard for registering and managing ERC-8004 AI agent identities on Arc Testnet — agent registration, reputation, validation, marketplace, and ANV transfers in one React + ethers.js interface.",
   "keywords": [
@@ -45,12 +45,18 @@
   "dependencies": {
     "@circle-fin/adapter-viem-v2": "^1.13.0",
     "@circle-fin/app-kit": "^1.9.0",
+    "@tailwindcss/vite": "^4.3.3",
     "buffer": "^6.0.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "ethers": "^6.13.0",
+    "lucide-react": "^1.26.0",
     "motion": "^12.42.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.26.0",
+    "tailwind-merge": "^3.6.0",
+    "tailwindcss": "^4.3.3",
     "viem": "^2.30.0"
   },
   "devDependencies": {

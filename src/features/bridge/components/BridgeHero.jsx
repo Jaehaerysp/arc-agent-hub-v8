@@ -1,4 +1,5 @@
-import { HeroCard, Skeleton } from '../../../ui/design-system'
+import { HeroCard } from '@/components/ui/hero-card'
+import { Skeleton } from '@/components/ui/skeleton'
 import { AnimatedCounter } from '../../../ui/AnimatedCounter'
 import { NETWORK_LABEL } from '../../wallet/walletAnalytics'
 

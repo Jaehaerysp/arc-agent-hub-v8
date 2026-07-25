@@ -1,4 +1,6 @@
-import { Panel, FieldGroup, Input, Button } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { FieldGroup, Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
 import { Alert } from '../../../ui/Alert'
 import { formatTokenAmount } from '../../../lib/format'
 import { IconBridge } from '../../../ui/icons'
@@ -12,6 +14,12 @@ import { NETWORK_LABEL } from '../../wallet/walletAnalytics'
  * Bridge Form — Source Chain, Destination Chain, Asset Selector, Amount,
  * Estimated Fee/Time, Bridge Button. Mirrors PaymentForm's shape/classes
  * (`wv7-transfer-*`) so Bridge reads as part of the same Treasury surface.
+ *
+ * v9: Panel/FieldGroup/Input/Button now come from src/components/ui/
+ * instead of src/ui/design-system — import swap only, all `wv7-*`/`brg-*`
+ * classes, handlers, and props unchanged. `Alert` (src/ui/Alert.jsx) is
+ * a plain shared primitive outside the design-system migration scope
+ * and stays as-is.
  */
 export function BridgeForm({
   direction,

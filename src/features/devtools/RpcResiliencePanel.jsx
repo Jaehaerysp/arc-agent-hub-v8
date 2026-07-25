@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { useRpcHealth } from './useRpcHealth'
 import { getRpcManager } from '../../lib/rpc/RpcManager'
 import { getLatencyVariant, formatLatency, describeSelectionReason } from '../../lib/rpc/latency'
-import { Panel, Badge, Button } from '../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { CopyButton } from '../../ui/CopyButton'
 import { IconActivity, IconRefresh } from '../../ui/icons'
 import { formatTime } from '../../lib/format'
@@ -61,9 +63,9 @@ export default function RpcResiliencePanel() {
           variant="secondary"
           size="sm"
           loading={refreshing}
-          iconLeft={<IconRefresh width={14} height={14} />}
           onClick={handleRefresh}
         >
+          {!refreshing && <IconRefresh width={14} height={14} />}
           Refresh RPC Health
         </Button>
       }

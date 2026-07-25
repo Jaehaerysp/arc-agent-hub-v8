@@ -1,4 +1,8 @@
-import { Panel, FieldGroup, Input, Button, Badge, IconButton } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { FieldGroup, Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { IconButton } from '@/components/ui/icon-button'
 import { Alert } from '../../../ui/Alert'
 import { formatTokenAmount } from '../../../lib/format'
 import { IconSwap } from '../../../ui/icons'
@@ -12,6 +16,12 @@ import { classifySwapError, SWAP_ERROR_LABEL, SWAP_ERROR_DESCRIPTION } from '../
  * Swap button. Mirrors PaymentForm's/BridgeForm's shape and classes
  * (`wv7-transfer-*`) so Swap reads as part of the same Treasury surface
  * Wallet/Payments/Bridge already share, not a new visual language.
+ *
+ * v9: Panel/FieldGroup/Input/Button/Badge/IconButton now come from
+ * src/components/ui/ instead of src/ui/design-system — import swap
+ * only, all `wv7-*`/`swap-*`/`brg-*` classes, handlers, and props
+ * unchanged. `Alert` (src/ui/Alert.jsx) is a plain shared primitive
+ * outside the design-system migration scope and stays as-is.
  */
 export function SwapCard({
   tokens,
@@ -84,6 +94,7 @@ export function SwapCard({
             onChange={(e) => onAmountChange(e.target.value)}
             disabled={loading}
             aria-label="Swap amount"
+            className="min-w-0"
           />
           <Button variant="secondary" size="sm" onClick={onMax} disabled={loading || balance === null}>
             Max

@@ -5,7 +5,10 @@ import { useWalletContext } from '../../app/providers/WalletProvider'
 import { useAsyncAction } from '../../hooks/useAsyncAction'
 import { useToast } from '../../hooks/useToast'
 import { createJob, setBudget } from '../../lib/blockchain/jobs'
-import { Panel, FieldGroup, Input, Textarea, Button, Badge } from '../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { FieldGroup, Input, Textarea } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
 import { Alert } from '../../ui/Alert'
 import { IconJob } from '../../ui/icons'
 
@@ -151,7 +154,7 @@ export default function CreateJobPage() {
           {loading ? (step || 'Creating…') : submitted ? '✓ Created' : 'Create Job'}
         </Button>
 
-        {!account && <p className="field-hint" style={{ marginTop: 10 }}>Connect your wallet to create a job.</p>}
+        {!account && <p className="field-hint mt-2.5">Connect your wallet to create a job.</p>}
       </Panel>
     </div>
   )

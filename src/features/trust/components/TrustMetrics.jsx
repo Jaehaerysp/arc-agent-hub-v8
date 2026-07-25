@@ -1,4 +1,6 @@
-import { Grid, MetricCard, Skeleton } from '../../../ui/design-system'
+import { Grid } from '@/components/ui/grid'
+import { MetricCard } from '@/components/ui/metric-card'
+import { Skeleton } from '@/components/ui/skeleton'
 import { AnimatedCounter } from '../../../ui/AnimatedCounter'
 import { IconShield, IconCheck, IconStar, IconActivity, IconZap, IconLayers } from '../../../ui/icons'
 

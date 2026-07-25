@@ -1,17 +1,51 @@
-@import './tokens.css';
-@import './base.css';
-@import './layout.css';
-@import './components.css';
-@import './features.css';
-@import './landing.css';
-@import './jobs.css';
-@import './agents.css';
-@import './dashboard.css';
-@import './design-system.css';
-@import './dashboard-v7.css';
-@import './marketplace-v7.css';
-@import './profile-v7.css';
-@import './jobs-v7.css';
-@import './trust-v7.css';
-@import './wallet-v7.css';
-@import './bridge-v7.css';
+/**
+ * v9 UI layer strategy — Tailwind v4 running alongside the legacy hand-rolled
+ * design system, with zero risk of visual regression on unmigrated pages.
+ *
+ * WHY THIS IS SAFE (see docs/migration/02-design-system.md for the full audit):
+ *
+ * 1. `@layer legacy;` is declared FIRST, before Tailwind is imported. In CSS,
+ *    layer priority is determined by declaration order — the earliest-declared
+ *    layer loses every conflict against later-declared layers, regardless of
+ *    selector specificity. So `legacy` is pinned as the lowest-priority layer,
+ *    and Tailwind's `theme`/`utilities` layers (declared after) always win
+ *    when both apply to the same element.
+ *
+ * 2. We import `tailwindcss/theme.css` + `tailwindcss/utilities.css`
+ *    DIRECTLY — not the `tailwindcss` shorthand. The shorthand also pulls in
+ *    `preflight.css`, Tailwind's global reset (unsets h1-h6, button, fieldset,
+ *    etc. app-wide). This repo already has its own global reset in base.css;
+ *    loading Preflight on top — even in a losing layer — would still be the
+ *    active rule for any element base.css doesn't also touch, causing
+ *    unpredictable drift. Skipping Preflight means Tailwind only ever affects
+ *    elements that explicitly opt in via a utility class name. Nothing else
+ *    changes, anywhere, ever.
+ *
+ * Net effect: every existing page, using zero Tailwind classes today, renders
+ * pixel-identical to before. New/migrated components can freely use Tailwind
+ * utility classes (`className="flex gap-4 rounded-lg"`) and they will apply
+ * correctly, even alongside legacy classes like `.card` or `.btn`.
+ */
+@layer legacy;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "./tailwind-theme.css";
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./tokens.css" layer(legacy);
+@import "./base.css" layer(legacy);
+@import "./layout.css" layer(legacy);
+@import "./components.css" layer(legacy);
+@import "./features.css" layer(legacy);
+@import "./landing.css" layer(legacy);
+@import "./jobs.css" layer(legacy);
+@import "./agents.css" layer(legacy);
+@import "./dashboard.css" layer(legacy);
+@import "./design-system.css" layer(legacy);
+@import "./dashboard-v7.css" layer(legacy);
+@import "./marketplace-v7.css" layer(legacy);
+@import "./profile-v7.css" layer(legacy);
+@import "./jobs-v7.css" layer(legacy);
+@import "./trust-v7.css" layer(legacy);
+@import "./wallet-v7.css" layer(legacy);
+@import "./bridge-v7.css" layer(legacy);

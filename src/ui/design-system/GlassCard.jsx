@@ -13,6 +13,11 @@ export function GlassCard({
   interactive = false,
   glow = false,
   strong = false,
+  // Opt-in evolution-pass props. tier: 'light' | 'medium' (default,
+  // unchanged) | 'heavy'. edge: adds the lit top-edge sheen. Omitting
+  // both reproduces the exact prior markup/behavior.
+  tier = 'medium',
+  edge = false,
   className = '',
   children,
   ...props
@@ -23,6 +28,8 @@ export function GlassCard({
     interactive ? 'is-interactive' : '',
     glow ? 'has-glow' : '',
     strong ? 'is-strong' : '',
+    tier !== 'medium' ? `ds-glass-${tier}` : '',
+    edge ? 'has-edge' : '',
     className,
   ]
     .filter(Boolean)

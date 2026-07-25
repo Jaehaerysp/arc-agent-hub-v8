@@ -1,4 +1,4 @@
-import { SearchInput } from '../../../ui/design-system'
+import { SearchInput } from '@/components/ui/search-input'
 
 /**
  * Reusable search box for the Jobs dashboard and Job history table.

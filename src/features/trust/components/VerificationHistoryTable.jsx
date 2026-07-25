@@ -1,5 +1,7 @@
-import { Panel, EmptyState, Badge } from '../../../ui/design-system'
-import { Table, TableWrap } from '../../../ui/Table'
+import { Panel } from '@/components/ui/panel'
+import { EmptyState } from '@/components/ui/empty-state'
+import { Badge } from '@/components/ui/badge'
+import { Table, TableWrap } from '@/components/ui/table'
 import { formatDate, shortHash, shortAddr } from '../../../lib/format'
 import { IconLayers } from '../../../ui/icons'
 

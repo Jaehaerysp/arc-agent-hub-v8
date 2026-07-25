@@ -1,6 +1,6 @@
-import { Reveal } from '../../../ui/Reveal'
-import { SectionHeading } from '../../../ui/SectionHeading'
-import { GlassPanel } from '../../../ui/GlassPanel'
+import { Reveal } from '../../../components/motion/reveal'
+import { SectionHeading } from '../../../components/ui/section-heading'
+import { GlassPanel } from '../../../components/ui/glass-panel'
 import { DEV_EXPERIENCE_ITEMS, REPO_URL, DOCS_URL } from '../landing.data'
 import { DevConsoleMock } from '../components/ExpansionMockups'
 

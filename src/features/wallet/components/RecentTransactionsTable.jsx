@@ -1,4 +1,6 @@
-import { Panel, Badge, EmptyState } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Badge } from '@/components/ui/badge'
+import { EmptyState } from '@/components/ui/empty-state'
 import { shortHash, formatDate, formatTime } from '../../../lib/format'
 import { IconActivity, IconExternal } from '../../../ui/icons'
 
@@ -12,6 +14,15 @@ function statusBadge(status) {
  * Premium transactions table — Hash, Type, Amount, Network, Status,
  * Date, Explorer, built entirely from `wallet.activity` entries that
  * carry a real `txHash`. No synthetic rows.
+ *
+ * v9: Panel, Badge, EmptyState now come from src/components/ui/. The
+ * `<table>` markup itself stays on the hand-rolled `wv7-table` classes
+ * rather than the v9 Table/TableWrap primitive — that primitive is
+ * scoped to the Jobs migration (J-1, table-heavy pages) per
+ * docs/migration/05-pages.md, and swapping it in here risks visual
+ * drift with no page-specific styling to validate against yet. Left as
+ * a follow-up candidate once J-1 ships and the Table primitive has a
+ * proven track record. See docs/migration/06-tasks.md, task W-1.
  */
 export function RecentTransactionsTable({ transactions, arcExplorer }) {
   return (

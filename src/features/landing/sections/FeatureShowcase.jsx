@@ -1,4 +1,4 @@
-import { Reveal } from '../../../ui/Reveal'
+import { Reveal } from '../../../components/motion/reveal'
 import { FEATURE_SHOWCASE } from '../landing.data'
 import { IdentityReputationMock, MarketplaceMock, DashboardMock } from '../components/ShowcaseMockups'
 

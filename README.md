@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src=".github/assets/logo.png" alt="Arc Agent Hub v8" width="88" />
+<img src=".github/assets/logo.png" alt="Arc Agent Hub v9" width="88" />
 
-<img src=".github/assets/banner.png" alt="Arc Agent Hub v8" width="100%" />
+<img src=".github/assets/banner.png" alt="Arc Agent Hub v9" width="100%" />
 
-# 🚀 Arc Agent Hub v8.0
+# 🚀 Arc Agent Hub v9.0
 
 ### A Premium AI Agent Operations Dashboard Powered by Circle AppKit, ERC-8004, ERC-8183 & Arc Testnet
 
-**Version 8.0.0 – Sprint 4 Complete**
+**Version 9.0.0 – Sprint 4 Complete**
 
 Arc Agent Hub is a production-ready, open-source developer platform demonstrating how to build modern AI-powered Web3 applications on **Arc Testnet** using **Circle AppKit**, **ERC-8004 AI Identity**, **ERC-8183 Agentic Commerce**, **Circle CCTP Bridge**, **Universal Wallet**, **Universal Payments**, and **Universal Token Swap**.
 

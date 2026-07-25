@@ -1,4 +1,8 @@
-import { Panel, Grid, MetricCard, Button, Skeleton } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Grid } from '@/components/ui/grid'
+import { MetricCard } from '@/components/ui/metric-card'
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 import { formatTokenAmount, formatTime, shortAddr } from '../../../lib/format'
 import { IconWallet, IconLink, IconLayers, IconClock } from '../../../ui/icons'
 
@@ -10,6 +14,11 @@ import { IconWallet, IconLink, IconLayers, IconClock } from '../../../ui/icons'
  * was last refreshed. Every figure comes from `usePortfolio`, which
  * itself only re-shapes `useBalances`/`useTokenBalances` output — no
  * new on-chain reads.
+ *
+ * v9: Panel, Grid, MetricCard, Button, Skeleton now come from
+ * src/components/ui/ (Tailwind v4 + Motion) instead of the legacy ds-*
+ * CSS classes. `usePortfolio`'s data flow and refresh handler are
+ * untouched. See docs/migration/06-tasks.md, task W-1.
  */
 export function PortfolioDashboard({ account, nativeBalance, balancesLoading, totals, lastUpdated, loading, onRefresh }) {
   return (

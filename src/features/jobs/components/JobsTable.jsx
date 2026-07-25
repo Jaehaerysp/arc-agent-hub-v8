@@ -1,6 +1,8 @@
 import { useNavigate } from 'react-router-dom'
 import { JobStatusBadge } from './JobStatusBadge'
-import { Button, Badge } from '../../../ui/design-system'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { TableWrap, Table, TableRow } from '@/components/ui/table'
 import { shortAddr, formatDate, formatTime } from '../../../lib/format'
 import { IconExternal } from '../../../ui/icons'
 
@@ -16,13 +18,20 @@ function escrowBadge(status) {
  * row-click-to-detail behavior as before; visual language updated to the
  * v7 design system (Badge, Button) with an explicit Escrow column so
  * status and settlement read as two distinct facts, not one.
+ *
+ * v9: now built on `TableWrap`/`Table`/`TableRow` (src/components/ui/table.jsx)
+ * instead of hand-rolled `jv7-table*` markup — this is that primitive's
+ * first real consumer (see docs/migration/04-component-library.md /
+ * 05-pages.md, J-1). Every row keeps its exact click-to-navigate,
+ * keyboard (Enter/Space), `role="button"`, `tabIndex`, and `aria-label`
+ * behavior; only the table chrome markup changed.
  */
 export function JobsTable({ jobs, account, arcExplorer }) {
   const navigate = useNavigate()
 
   return (
-    <div className="jv7-table-wrap">
-      <table className="jv7-table">
+    <TableWrap>
+      <Table>
         <thead>
           <tr>
             <th>Job</th>
@@ -40,9 +49,9 @@ export function JobsTable({ jobs, account, arcExplorer }) {
             const isClient = account && job.client.toLowerCase() === account.toLowerCase()
             const isProvider = account && job.provider.toLowerCase() === account.toLowerCase()
             return (
-              <tr
+              <TableRow
                 key={job.id}
-                className="jv7-table-row"
+                interactive
                 onClick={() => navigate(`/jobs/${job.id}`)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -54,15 +63,15 @@ export function JobsTable({ jobs, account, arcExplorer }) {
                 tabIndex={0}
                 aria-label={`View job #${job.id}`}
               >
-                <td className="mono jv7-table-id">#{job.id}</td>
+                <td className="mono font-semibold text-text-primary">#{job.id}</td>
                 <td><JobStatusBadge status={job.status} label={job.statusLabel} size="sm" /></td>
                 <td className="mono">
                   {shortAddr(job.client)}
-                  {isClient && <span className="role-pill client" style={{ marginLeft: 6 }}>You</span>}
+                  {isClient && <span className="role-pill client ml-1.5">You</span>}
                 </td>
                 <td className="mono">
                   {shortAddr(job.provider)}
-                  {isProvider && <span className="role-pill provider" style={{ marginLeft: 6 }}>You</span>}
+                  {isProvider && <span className="role-pill provider ml-1.5">You</span>}
                 </td>
                 <td className="mono">{job.budgetFormatted} USDC</td>
                 <td>{escrowBadge(job.status)}</td>
@@ -91,11 +100,11 @@ export function JobsTable({ jobs, account, arcExplorer }) {
                     View
                   </Button>
                 </td>
-              </tr>
+              </TableRow>
             )
           })}
         </tbody>
-      </table>
-    </div>
+      </Table>
+    </TableWrap>
   )
 }

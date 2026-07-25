@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom'
-import { Panel, Grid, GlassCard } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Grid } from '@/components/ui/grid'
+import { GlassPanel } from '@/components/ui/glass-panel'
 import { IconAgent, IconJob, IconLayers, IconShield, IconTransfer, IconTools } from '../../../ui/icons'
 
 const ACTIONS = [
@@ -13,7 +15,7 @@ const ACTIONS = [
 
 /**
  * Large, glanceable action cards for the six most common next steps. Each
- * card is a full GlassCard (not a duplicate button component) using the
+ * card is a full GlassPanel (not a duplicate button component) using the
  * shared "cards lift, never invert" hover treatment, per the Blueprint
  * checklist.
  */
@@ -26,7 +28,7 @@ export function MissionQuickActions() {
         {ACTIONS.map((action, i) => {
           const Icon = action.icon
           return (
-            <GlassCard
+            <GlassPanel
               key={`${action.path}-${action.label}`}
               as="button"
               type="button"
@@ -40,7 +42,7 @@ export function MissionQuickActions() {
               </div>
               <div className="dv7-quick-action-label">{action.label}</div>
               <div className="dv7-quick-action-desc">{action.desc}</div>
-            </GlassCard>
+            </GlassPanel>
           )
         })}
       </Grid>

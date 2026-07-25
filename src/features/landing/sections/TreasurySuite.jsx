@@ -1,4 +1,4 @@
-import { SectionHeading } from '../../../ui/SectionHeading'
+import { SectionHeading } from '../../../components/ui/section-heading'
 import { TREASURY_FEATURES } from '../landing.data'
 import { TreasuryFeatureCard } from '../components/ExpansionMockups'
 

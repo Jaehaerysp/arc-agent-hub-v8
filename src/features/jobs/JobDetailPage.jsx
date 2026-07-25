@@ -1,7 +1,10 @@
 import { useParams, useNavigate } from 'react-router-dom'
 import { useWalletContext } from '../../app/providers/WalletProvider'
 import { useJob } from '../../hooks/useJob'
-import { Panel, Button, Skeleton, EmptyState } from '../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
+import { EmptyState } from '@/components/ui/empty-state'
 import { Alert } from '../../ui/Alert'
 import { CopyButton } from '../../ui/CopyButton'
 import { formatExpiry, isExpired, shortAddr } from '../../lib/format'
@@ -20,7 +23,7 @@ export default function JobDetailPage() {
   if (loading && !job) {
     return (
       <Panel className="jv7-detail-panel">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div className="flex flex-col gap-3">
           <Skeleton height={28} width={180} />
           <Skeleton height={120} />
           <Skeleton height={120} />
@@ -48,10 +51,10 @@ export default function JobDetailPage() {
 
   return (
     <div className="two-col jv7-detail-layout">
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <div className="flex flex-col gap-5">
         {/* Overview */}
         <Panel icon={<IconJob width={18} height={18} />} title={`Job #${job.id}`} subtitle="ERC-8183 Agentic Commerce" className="jv7-detail-panel">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
+          <div className="mb-3.5 flex flex-wrap items-center gap-2">
             <JobStatusBadge status={job.status} label={job.statusLabel} />
             {expired && <Alert variant="warning" title="Past expiration">This job&apos;s expiration has passed.</Alert>}
           </div>
@@ -59,9 +62,9 @@ export default function JobDetailPage() {
           {error && <Alert variant="error" title="Refresh failed">{error}</Alert>}
 
           {job.description ? (
-            <p className="panel-desc" style={{ whiteSpace: 'pre-wrap' }}>{job.description}</p>
+            <p className="panel-desc whitespace-pre-wrap">{job.description}</p>
           ) : (
-            <p className="panel-desc" style={{ color: 'var(--text-dim)' }}>No description provided for this job.</p>
+            <p className="panel-desc text-text-dim">No description provided for this job.</p>
           )}
         </Panel>
 

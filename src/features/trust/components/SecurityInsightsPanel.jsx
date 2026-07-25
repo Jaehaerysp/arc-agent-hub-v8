@@ -1,4 +1,8 @@
-import { Panel, Grid, GlassCard, Badge, EmptyState } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Grid } from '@/components/ui/grid'
+import { GlassPanel } from '@/components/ui/glass-panel'
+import { Badge } from '@/components/ui/badge'
+import { EmptyState } from '@/components/ui/empty-state'
 import { formatTime, formatDate } from '../../../lib/format'
 import { IconActivity } from '../../../ui/icons'
 
@@ -21,7 +25,7 @@ export function SecurityInsightsPanel({ insights, recentEvents, riskLevel }) {
     >
       <Grid columns={2} minColWidth="220px" gap="md">
         {insights.map((insight) => (
-          <GlassCard key={insight.key} className="tv7-insight-card" padding="md">
+          <GlassPanel key={insight.key} className="tv7-insight-card p-5">
             <div className="tv7-insight-head">
               <span className="tv7-insight-label">{insight.label}</span>
               <Badge variant={insight.status === 'healthy' ? 'success' : 'warning'} size="sm" dot={false}>
@@ -29,7 +33,7 @@ export function SecurityInsightsPanel({ insights, recentEvents, riskLevel }) {
               </Badge>
             </div>
             <p className="tv7-insight-detail">{insight.detail}</p>
-          </GlassCard>
+          </GlassPanel>
         ))}
       </Grid>
 

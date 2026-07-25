@@ -1,4 +1,4 @@
-import { Badge } from '../../../ui/design-system'
+import { Badge } from '@/components/ui/badge'
 
 const POLL_INTERVAL_SECONDS = 5
 const MAX_TIMEOUT_SECONDS = 5 * 60

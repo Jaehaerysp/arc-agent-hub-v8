@@ -4,7 +4,10 @@ import { setBudget, approveUsdc, fundJob, submitDeliverable, completeJob } from 
 import { ZERO_ADDRESS } from '../../../lib/blockchain/constants'
 import { useAsyncAction } from '../../../hooks/useAsyncAction'
 import { useToast } from '../../../hooks/useToast'
-import { Panel, Button, Badge, FieldGroup, Input, Textarea } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { FieldGroup, Input, Textarea } from '@/components/ui/input'
 import { Alert } from '../../../ui/Alert'
 import { shortAddr } from '../../../lib/format'
 import { IconZap } from '../../../ui/icons'
@@ -48,7 +51,7 @@ export function JobActionPanel({ job, account, signer, allowance, arcExplorer, a
     return (
       <Panel icon={<IconZap width={18} height={18} />} title="Job actions" className="jv7-action-panel">
         <Badge variant={job.status === 3 ? 'completed' : 'rejected'}>{job.statusLabel}</Badge>
-        <p className="panel-desc" style={{ marginTop: 10 }}>
+        <p className="panel-desc mt-2.5">
           {job.status === 3
             ? 'This job is complete. No further action is needed.'
             : 'This job has reached a terminal state and has no further actions.'}

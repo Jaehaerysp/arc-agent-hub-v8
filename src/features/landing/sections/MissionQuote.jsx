@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Reveal } from '../../../ui/Reveal'
+import { Reveal } from '../../../components/motion/reveal'
 import { MISSION_QUOTE, BUILT_WITH } from '../landing.data'
 
 function useParallax(maxOffset = 60) {

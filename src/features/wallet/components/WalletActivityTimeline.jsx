@@ -1,4 +1,5 @@
-import { Panel, EmptyState } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { EmptyState } from '@/components/ui/empty-state'
 import { formatTime, shortHash } from '../../../lib/format'
 import { txTypeLabel } from '../walletAnalytics'
 import { IconActivity } from '../../../ui/icons'
@@ -9,6 +10,11 @@ import { IconActivity } from '../../../ui/icons'
  * vertical dot-marked pattern as Dashboard v7's MissionTimeline / Jobs
  * v7's JobsActivityTimeline, scoped to the full unfiltered activity feed
  * since this is the wallet's own page.
+ *
+ * v9: Panel, EmptyState now come from src/components/ui/, mirroring
+ * MissionTimeline's D-2 migration exactly. The `wv7-timeline*` classes
+ * and all data/props are untouched. See docs/migration/06-tasks.md,
+ * task W-1.
  */
 export function WalletActivityTimeline({ items, arcExplorer }) {
   return (

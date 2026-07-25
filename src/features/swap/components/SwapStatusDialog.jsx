@@ -1,5 +1,6 @@
 import { Dialog } from '../../../ui/Dialog'
-import { Badge, Button } from '../../../ui/design-system'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { CopyButton } from '../../../ui/CopyButton'
 import { shortHash } from '../../../lib/format'
 import { IconCheck, IconAlertTriangle } from '../../../ui/icons'
@@ -28,7 +29,7 @@ export function SwapStatusDialog({ open, status, txHash, explorerUrl, amountIn, 
         </Button>
       }
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div className="flex flex-col gap-3">
         <Badge variant={failed ? 'error' : 'success'} size="sm" dot={!failed}>
           {failed ? (
             <>
@@ -42,7 +43,7 @@ export function SwapStatusDialog({ open, status, txHash, explorerUrl, amountIn, 
         </Badge>
 
         {succeeded && (
-          <div style={{ fontSize: 14, color: 'var(--text-secondary)' }}>
+          <div className="text-sm text-text-secondary">
             Swapped <span className="mono">{amountIn} {tokenIn}</span> for{' '}
             <span className="mono">{amountOut ? `${amountOut} ${tokenOut}` : tokenOut}</span>
           </div>

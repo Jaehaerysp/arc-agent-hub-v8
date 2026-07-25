@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom'
-import { Panel, Grid, GlassCard } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Grid } from '@/components/ui/grid'
+import { GlassPanel } from '@/components/ui/glass-panel'
 import { IconJob, IconLayers, IconAgent, IconTools, IconShield } from '../../../ui/icons'
 
 const ACTIONS = [
@@ -24,12 +26,12 @@ export function JobsQuickActions() {
         {ACTIONS.map((action, i) => {
           const Icon = action.icon
           return (
-            <GlassCard
+            <GlassPanel
               key={`${action.path}-${action.label}`}
               as="button"
               type="button"
               interactive
-              className="jv7-quick-action"
+              className="jv7-quick-action p-5"
               onClick={() => navigate(action.path)}
               style={{ transitionDelay: `${i * 40}ms` }}
             >
@@ -38,7 +40,7 @@ export function JobsQuickActions() {
               </div>
               <div className="jv7-quick-action-label">{action.label}</div>
               <div className="jv7-quick-action-desc">{action.desc}</div>
-            </GlassCard>
+            </GlassPanel>
           )
         })}
       </Grid>

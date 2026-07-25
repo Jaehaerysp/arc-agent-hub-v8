@@ -1,4 +1,5 @@
-import { Panel, EmptyState } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { EmptyState } from '@/components/ui/empty-state'
 import { formatTime, formatDate, shortHash } from '../../../lib/format'
 import { IconActivity } from '../../../ui/icons'
 

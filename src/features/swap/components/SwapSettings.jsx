@@ -1,4 +1,6 @@
-import { Panel, Chip, FieldGroup, Input } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Chip } from '@/components/ui/chip'
+import { FieldGroup, Input } from '@/components/ui/input'
 import { IconSettings } from '../../../ui/icons'
 
 // Presets in basis points (1 bps = 0.01%) — matches Circle App Kit's own

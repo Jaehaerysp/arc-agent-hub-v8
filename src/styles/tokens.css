@@ -114,6 +114,55 @@
   --space-9: 48px;
   --space-10: 40px;
   --space-12: 64px;
+
+  /* ---------------------------------------------------------------
+     EVOLUTION PASS — additive only. Nothing above this block changes
+     meaning; every token below is new and every existing component
+     keeps working untouched. */
+
+  /* Display-tier type — for hero/landing headlines only; the dense
+     dashboard scale above (--text-2xs..3xl) is untouched and remains
+     the default for app surfaces. */
+  --text-4xl: 44px;
+  --text-5xl: 58px;
+
+  /* Secondary icon/highlight tint — an alternative to --accent-neon
+     for giving cards visual hierarchy (e.g. alternate feature icons
+     between the two so a grid doesn't read as one flat color). Reuses
+     the existing violet accent rather than introducing a new hue. */
+  --tint-a: var(--accent-neon);
+  --tint-b: var(--accent);
+  --tint-a-dim: var(--accent-dim);
+  --tint-b-dim: rgba(139, 92, 246, 0.14);
+
+  /* Glass tiers — light/medium/heavy blur + matching alpha, plus a
+     top-edge sheen (brighter than --inset-hairline) that catches like
+     a real glass edge. --ds-blur (16px) stays the default/medium. */
+  --glass-blur-light: 8px;
+  --glass-blur-medium: 16px;
+  --glass-blur-heavy: 28px;
+  --glass-edge: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%);
+  --glass-edge-soft: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 60%);
+
+  /* Tinted ambient shadows — pair with --shadow-lg for surfaces that
+     should feel lit from within (hero sections, featured cards,
+     primary CTAs) rather than just "dark box with blur." */
+  --shadow-ambient-violet: 0 24px 64px rgba(139, 92, 246, 0.22);
+  --shadow-ambient-cyan: 0 24px 64px rgba(34, 211, 238, 0.16);
+  --elevation-4: var(--shadow-lg), var(--shadow-ambient-violet), var(--inset-hairline);
+
+  /* Button sheen — a subtle top-highlight overlay for primary CTAs,
+     giving the gradient a glass-like specular edge instead of flat
+     color. Opt-in via .ds-btn-primary::before, see design-system.css. */
+  --btn-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 55%);
+
+  /* Reusable ambient background layer (aurora/mesh) — for hero and
+     landing surfaces. Low-alpha so it reads as atmosphere, not noise;
+     built from existing brand hues only. */
+  --bg-aurora: radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.16), transparent 42%),
+    radial-gradient(circle at 85% 0%, rgba(34, 211, 238, 0.12), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(99, 102, 241, 0.14), transparent 45%);
+  --noise-opacity: 0.035;
 }
 
 [data-theme='light'] {
@@ -142,6 +191,17 @@
   --shadow-glow: 0 0 0 1px var(--border), 0 8px 32px rgba(139, 92, 246, 0.08);
   --shadow-glow-hover: 0 0 0 1px var(--border-hover), 0 12px 40px rgba(139, 92, 246, 0.12);
   --inset-hairline: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  /* Evolution-pass tokens need lighter alpha in light mode — the same
+     values read as muddy smudges on a white surface. */
+  --shadow-ambient-violet: 0 24px 64px rgba(139, 92, 246, 0.12);
+  --shadow-ambient-cyan: 0 24px 64px rgba(34, 211, 238, 0.1);
+  --glass-edge: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 60%);
+  --glass-edge-soft: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 60%);
+  --btn-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 55%);
+  --bg-aurora: radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.08), transparent 42%),
+    radial-gradient(circle at 85% 0%, rgba(34, 211, 238, 0.06), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(99, 102, 241, 0.07), transparent 45%);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,8 @@
-import { Panel, Grid, SearchInput, Chip, EmptyState } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Grid } from '@/components/ui/grid'
+import { SearchInput } from '@/components/ui/search-input'
+import { Chip } from '@/components/ui/chip'
+import { EmptyState } from '@/components/ui/empty-state'
 import { Alert } from '../../../ui/Alert'
 import { WALLET_CATEGORIES } from '../services/tokenRegistry'
 import { IconSearch } from '../../../ui/icons'
@@ -20,6 +24,15 @@ const CATEGORY_LABELS = Object.fromEntries(WALLET_CATEGORIES.map((c) => [c.id, c
  * `AssetCard`, a `React.memo`'d component, so a background balance poll
  * only re-renders the cards whose values actually changed instead of
  * recreating the whole grid.
+ *
+ * v9: Panel, Grid, EmptyState now come from src/components/ui/. Two new
+ * broadly-reusable v9 primitives were added for this migration —
+ * src/components/ui/search-input.jsx and chip.jsx, faithful Tailwind
+ * ports of the legacy ds-search-input / ds-chip contracts (same props,
+ * same behavior) — since no v9 equivalent existed yet and every future
+ * filterable list (Jobs, Agents marketplace) will need them too. `Alert`
+ * has no v9 equivalent yet and stays on its legacy import. See
+ * docs/migration/06-tasks.md, task W-1.
  */
 export function AssetBalances({ assets, allAssetsCount, loading, error, search, onSearchChange, category, onCategoryChange, onRefreshToken }) {
   return (

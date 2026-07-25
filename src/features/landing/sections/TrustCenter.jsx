@@ -1,5 +1,5 @@
-import { Reveal } from '../../../ui/Reveal'
-import { SectionHeading } from '../../../ui/SectionHeading'
+import { Reveal } from '../../../components/motion/reveal'
+import { SectionHeading } from '../../../components/ui/section-heading'
 import { TRUST_CENTER_ITEMS } from '../landing.data'
 import { TrustCenterMock } from '../components/ExpansionMockups'
 

@@ -1,4 +1,5 @@
-import { Chip, Select } from '../../../ui/design-system'
+import { Chip } from '@/components/ui/chip'
+import { Select } from '@/components/ui/select'
 import { JOB_STATUS } from '../../../lib/blockchain/constants'
 
 // 'all' + every on-chain status. The ticket's Sprint-3 list calls out

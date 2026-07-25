@@ -1,4 +1,6 @@
-import { Panel, Badge, EmptyState } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Badge } from '@/components/ui/badge'
+import { EmptyState } from '@/components/ui/empty-state'
 import { shortHash, formatDate, formatTime } from '../../../lib/format'
 import { formatSwapAmount, swapStatusLabel } from '../services/swapHistoryService'
 import { IconSwap, IconExternal } from '../../../ui/icons'

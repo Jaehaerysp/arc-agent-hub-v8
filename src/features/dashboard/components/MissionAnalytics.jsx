@@ -1,4 +1,5 @@
-import { Panel, Grid } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Grid } from '@/components/ui/grid'
 
 /** Simple, dependency-free animated-in bar chart. Draws in once (Blueprint Motion System: charts never re-animate on re-render). */
 function BarChart({ data, valueKey = 'value', labelKey = 'label', suffix = '' }) {

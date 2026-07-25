@@ -5,7 +5,9 @@ import { useTokenBalances } from '../wallet/hooks/useTokenBalances'
 import { useBridgeEstimate } from './hooks/useBridgeEstimate'
 import { useBridge } from './hooks/useBridge'
 import { useBridgeHistory } from './hooks/useBridgeHistory'
-import { Container, Section, Button } from '../../ui/design-system'
+import { Container } from '@/components/ui/container'
+import { Section } from '@/components/ui/section'
+import { Button } from '@/components/ui/button'
 import { BridgeHero } from './components/BridgeHero'
 import { BridgeForm } from './components/BridgeForm'
 import { BridgeStatusDialog } from './components/BridgeStatusDialog'
@@ -25,6 +27,11 @@ import { NETWORK_LABEL } from '../wallet/walletAnalytics'
  *     `useFeeEstimate`/`usePaymentSend`.
  *   - No private keys anywhere in this flow — every read and write uses
  *     the `provider`/`signer` from the connected browser wallet.
+ *
+ * v9: Container, Section, and Button now come from src/components/ui/
+ * (Tailwind v4 + Motion) instead of src/ui/design-system. All hooks,
+ * services, and child component props are untouched — see
+ * docs/migration/06-tasks.md, task BR-1.
  */
 export default function BridgePage() {
   const { signer, account, provider, addActivity, activity, arcExplorer, isArcNetwork, switchToArc } = useWalletContext()

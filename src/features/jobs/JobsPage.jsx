@@ -2,7 +2,12 @@ import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useWalletContext } from '../../app/providers/WalletProvider'
 import { useJobs } from '../../hooks/useJobs'
-import { Container, Section, Panel, Button, Skeleton, EmptyState } from '../../ui/design-system'
+import { Container } from '@/components/ui/container'
+import { Section } from '@/components/ui/section'
+import { Panel } from '@/components/ui/panel'
+import { Button } from '@/components/ui/button'
+import { TableWrap, Table, TableSkeletonRows } from '@/components/ui/table'
+import { EmptyState } from '@/components/ui/empty-state'
 import { Alert } from '../../ui/Alert'
 import { IconJob } from '../../ui/icons'
 import { JobsTable } from './components/JobsTable'
@@ -76,11 +81,25 @@ export default function JobsPage() {
           {error && <Alert variant="error" title="Failed to load jobs">{error}</Alert>}
 
           {!error && loading && jobs.length === 0 ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <Skeleton height={36} />
-              <Skeleton height={36} />
-              <Skeleton height={36} />
-            </div>
+            <TableWrap>
+              <Table>
+                <thead>
+                  <tr>
+                    <th>Job</th>
+                    <th>Status</th>
+                    <th>Client</th>
+                    <th>Agent</th>
+                    <th>Reward</th>
+                    <th>Escrow</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <TableSkeletonRows rows={3} columns={8} />
+                </tbody>
+              </Table>
+            </TableWrap>
           ) : recentJobs.length === 0 ? (
             <EmptyState
               icon={<IconJob width={22} height={22} />}

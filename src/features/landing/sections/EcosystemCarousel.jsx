@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { SectionHeading } from '../../../ui/SectionHeading'
-import { GlassPanel } from '../../../ui/GlassPanel'
+import { SectionHeading } from '../../../components/ui/section-heading'
+import { GlassPanel } from '../../../components/ui/glass-panel'
 import { IconChevronLeft, IconChevronRight } from '../../../ui/icons'
 import { ECOSYSTEM_PRINCIPLES } from '../landing.data'
 

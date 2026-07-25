@@ -53,12 +53,26 @@
 }
 
 .ds-btn-primary {
+  position: relative;
   background: var(--gradient-brand);
   color: var(--bg-base);
   box-shadow: 0 4px 20px var(--accent-glow), var(--inset-hairline);
+  overflow: hidden;
+}
+.ds-btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--btn-sheen);
+  pointer-events: none;
+  z-index: 0;
+}
+.ds-btn-primary > * {
+  position: relative;
+  z-index: 1;
 }
 .ds-btn-primary:hover:not(:disabled) {
-  box-shadow: 0 6px 28px var(--accent-glow), var(--inset-hairline);
+  box-shadow: 0 8px 32px var(--accent-glow), var(--shadow-ambient-violet), var(--inset-hairline);
   transform: translateY(-1px);
 }
 
@@ -558,6 +572,29 @@
 .ds-glass-card-pad-lg { padding: var(--space-6); }
 .ds-glass-card-pad-none { padding: 0; }
 
+/* Glass tiers — opt-in via GlassCard's `tier` prop. Unset (no tier
+   class) keeps the original single-blur behavior exactly as before. */
+.ds-glass-card.ds-glass-light { backdrop-filter: blur(var(--glass-blur-light)); -webkit-backdrop-filter: blur(var(--glass-blur-light)); }
+.ds-glass-card.ds-glass-heavy { backdrop-filter: blur(var(--glass-blur-heavy)); -webkit-backdrop-filter: blur(var(--glass-blur-heavy)); }
+
+/* Edge sheen — a bright top hairline that reads as a lit glass edge,
+   layered via ::before so it never affects layout or existing content.
+   Opt-in via `edge` prop on GlassCard. */
+.ds-glass-card.has-edge {
+  overflow: hidden;
+}
+.ds-glass-card.has-edge::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--glass-edge);
+  pointer-events: none;
+}
+.ds-glass-card.has-edge.is-strong::before {
+  background: var(--glass-edge-soft);
+}
+
 /* ===== METRIC CARD ===== */
 
 .ds-metric-card {
@@ -892,6 +929,52 @@
     flex-direction: column;
     align-items: stretch;
   }
+}
+
+/* ===== BACKGROUND: AURORA ===== */
+/* Reusable ambient background layer for hero/landing surfaces. Absolutely
+   positioned so it sits behind content without affecting layout — parent
+   needs `position: relative`. Not used by any existing page yet; opt-in. */
+
+.ds-bg-aurora {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-aurora);
+  pointer-events: none;
+  z-index: 0;
+}
+.ds-bg-aurora-fixed {
+  position: fixed;
+}
+
+/* ===== ICON TINT (alternating hierarchy) ===== */
+/* Opt-in alternative to the default --accent-neon icon color, for grids
+   of feature/panel icons where a single flat hue reads monotone. Apply
+   .ds-tint-b to every other item (e.g. via nth-child in the consuming
+   component) to establish rhythm without adding a new brand hue. */
+
+.ds-tint-a { color: var(--tint-a) !important; }
+.ds-tint-a.ds-feature-icon, .ds-tint-a.ds-panel-icon-wrap { background: var(--tint-a-dim) !important; }
+.ds-tint-b { color: var(--tint-b) !important; }
+.ds-tint-b.ds-feature-icon, .ds-tint-b.ds-panel-icon-wrap { background: var(--tint-b-dim) !important; }
+
+/* ===== DISPLAY TYPE (hero/landing only) ===== */
+/* Not used by the dashboard's dense --text-* scale — opt-in for a
+   hero headline outside app-shell surfaces. */
+
+.ds-display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, var(--text-5xl));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.ds-display-md {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, var(--text-4xl));
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
 }
 
 /* ===== KEYFRAMES ===== */

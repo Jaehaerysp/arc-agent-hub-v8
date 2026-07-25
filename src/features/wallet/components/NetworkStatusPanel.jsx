@@ -1,4 +1,6 @@
-import { Panel, Grid, Badge } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Grid } from '@/components/ui/grid'
+import { Badge } from '@/components/ui/badge'
 import { CONTRACTS } from '../../../contracts/registry'
 import { ARC_RPC_URL, ARC_EXPLORER_URL } from '../../../chains/arc'
 import { CopyButton } from '../../../ui/CopyButton'
@@ -7,6 +9,10 @@ import { CopyButton } from '../../../ui/CopyButton'
  * Network Information — RPC, chain, live latency, and registry status.
  * `latencyMs` comes from `useNetworkStatus`'s real round-trip timing
  * around `getBlockNumber`, not a placeholder value.
+ *
+ * v9: Panel, Grid, Badge now come from src/components/ui/. All network
+ * data and `useNetworkStatus`/`CONTRACTS` reads are untouched. See
+ * docs/migration/06-tasks.md, task W-1.
  */
 export function NetworkStatusPanel({ networkInfo }) {
   const { chainName, chainId, isArcNetwork, blockNumber, gasPriceGwei, latencyMs, registryStatus, contractCount } = networkInfo

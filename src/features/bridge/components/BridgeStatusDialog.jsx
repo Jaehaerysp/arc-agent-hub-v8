@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Dialog } from '../../../ui/Dialog'
-import { Badge, Button } from '../../../ui/design-system'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { CopyButton } from '../../../ui/CopyButton'
 import { shortHash } from '../../../lib/format'
 import { IconCheck, IconAlertTriangle, IconExternal } from '../../../ui/icons'

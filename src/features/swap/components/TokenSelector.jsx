@@ -1,4 +1,5 @@
-import { FieldGroup, Select } from '../../../ui/design-system'
+import { FieldGroup } from '@/components/ui/input'
+import { Select } from '@/components/ui/select'
 
 /**
  * Token Selector — dropdown over `SWAP_TOKENS` (USDC/EURC on Arc Testnet),

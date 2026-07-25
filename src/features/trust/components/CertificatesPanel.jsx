@@ -1,4 +1,7 @@
-import { Panel, Grid, GlassCard, Badge } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Grid } from '@/components/ui/grid'
+import { GlassPanel } from '@/components/ui/glass-panel'
+import { Badge } from '@/components/ui/badge'
 import { IconShield, IconCheck } from '../../../ui/icons'
 
 /**
@@ -13,7 +16,7 @@ export function CertificatesPanel({ certificates }) {
     <Panel title="Certificates" subtitle="On-chain proof, unlocked as it's earned" className="tv7-certificates-panel">
       <Grid minColWidth="220px" gap="md">
         {certificates.map((cert) => (
-          <GlassCard key={cert.key} className={`tv7-cert-card ${cert.unlocked ? 'is-unlocked' : 'is-locked'}`} padding="md">
+          <GlassPanel key={cert.key} className={`tv7-cert-card p-5 ${cert.unlocked ? 'is-unlocked' : 'is-locked'}`}>
             <div className="tv7-cert-icon" aria-hidden="true">
               {cert.unlocked ? <IconCheck width={18} height={18} /> : <IconShield width={18} height={18} />}
             </div>
@@ -22,7 +25,7 @@ export function CertificatesPanel({ certificates }) {
             <Badge variant={cert.unlocked ? 'success' : 'muted'} size="sm" dot={false}>
               {cert.unlocked ? 'Earned' : 'Locked'}
             </Badge>
-          </GlassCard>
+          </GlassPanel>
         ))}
       </Grid>
     </Panel>

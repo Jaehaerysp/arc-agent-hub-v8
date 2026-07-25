@@ -1,4 +1,6 @@
-import { Grid, MetricCard, Skeleton } from '../../../ui/design-system'
+import { Grid } from '@/components/ui/grid'
+import { Skeleton } from '@/components/ui/skeleton'
+import { MetricCard } from '@/components/ui/metric-card'
 import { AnimatedCounter } from '../../../ui/AnimatedCounter'
 import { formatTokenAmount } from '../../../lib/format'
 import { IconAgent, IconJob, IconCheck, IconStar, IconShield, IconWallet } from '../../../ui/icons'
@@ -10,6 +12,11 @@ import { IconAgent, IconJob, IconCheck, IconStar, IconShield, IconWallet } from 
  * gradient-text `accent` treatment, per the Blueprint's "one hero element"
  * and "gradient in at most three places" rules — the hero card above
  * already used the gradient once, so exactly one metric tile uses it here.
+ *
+ * v9: MetricCard, Grid, and Skeleton now come from src/components/ui/
+ * (Tailwind v4 + Motion) instead of the legacy ds-* CSS classes.
+ * AnimatedCounter, icons, and all data/props from DashboardPage are
+ * untouched. See docs/migration/06-tasks.md, task D-2.
  */
 export function MissionMetrics({ agentCount, jobsRunning, jobsCompleted, trust, validation, anvBalance, loading }) {
   const skeleton = <Skeleton width={48} height={28} />

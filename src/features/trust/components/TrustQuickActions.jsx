@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom'
-import { Panel, Grid, GlassCard } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Grid } from '@/components/ui/grid'
+import { GlassPanel } from '@/components/ui/glass-panel'
 import { IconShield, IconLayers, IconDashboard, IconJob, IconTools } from '../../../ui/icons'
 
 const ACTIONS = [
@@ -11,7 +13,7 @@ const ACTIONS = [
 ]
 
 /**
- * Quick Actions — same large GlassCard grid language as Jobs v7's
+ * Quick Actions — same large GlassPanel grid language as Jobs v7's
  * JobsQuickActions. "Validate Identity" scrolls to the on-page request
  * form (preserved from ValidationPage) instead of navigating away, since
  * that form now lives on this same page.
@@ -36,12 +38,12 @@ export function TrustQuickActions() {
         {ACTIONS.map((action, i) => {
           const Icon = action.icon
           return (
-            <GlassCard
+            <GlassPanel
               key={action.key}
               as="button"
               type="button"
               interactive
-              className="tv7-quick-action"
+              className="tv7-quick-action p-5"
               onClick={() => handleClick(action)}
               style={{ transitionDelay: `${i * 40}ms` }}
             >
@@ -50,7 +52,7 @@ export function TrustQuickActions() {
               </div>
               <div className="tv7-quick-action-label">{action.label}</div>
               <div className="tv7-quick-action-desc">{action.desc}</div>
-            </GlassCard>
+            </GlassPanel>
           )
         })}
       </Grid>

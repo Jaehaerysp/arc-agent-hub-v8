@@ -1,4 +1,6 @@
-import { HeroCard, Button, Skeleton } from '../../../ui/design-system'
+import { HeroCard } from '@/components/ui/hero-card'
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 import { formatTokenAmount } from '../../../lib/format'
 import { IconJob, IconArrowRight } from '../../../ui/icons'
 import { computeRunningJobs, computeJobsSummary } from '../jobsAnalytics'
@@ -55,10 +57,12 @@ export function JobsHero({ jobStats, success, loading, onCreateJob, onRefresh })
       }
     >
       <div className="jv7-hero-actions">
-        <Button variant="primary" iconRight={<IconArrowRight width={15} height={15} />} onClick={onCreateJob}>
+        <Button variant="primary" onClick={onCreateJob}>
           Create Job
+          <IconArrowRight width={15} height={15} />
         </Button>
-        <Button variant="secondary" iconLeft={<IconJob width={15} height={15} />} onClick={onRefresh}>
+        <Button variant="secondary" onClick={onRefresh}>
+          <IconJob width={15} height={15} />
           Refresh
         </Button>
       </div>

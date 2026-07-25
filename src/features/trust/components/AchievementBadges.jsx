@@ -1,4 +1,6 @@
-import { Panel, Grid, GlassCard } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Grid } from '@/components/ui/grid'
+import { GlassPanel } from '@/components/ui/glass-panel'
 import { Tooltip } from '../../../ui/Tooltip'
 import { IconStar, IconShield, IconCheck, IconZap, IconLayers, IconActivity } from '../../../ui/icons'
 
@@ -12,7 +14,7 @@ const BADGE_ICONS = {
 }
 
 /**
- * Achievement Badges — same GlassCard grid language as Jobs v7's
+ * Achievement Badges — same GlassPanel grid language as Jobs v7's
  * JobsQuickActions, each badge wrapped in the shared `Tooltip` primitive
  * describing its unlock condition. `unlocked` comes straight from
  * `computeBadges`, so every badge here reflects a real threshold shown
@@ -26,12 +28,12 @@ export function AchievementBadges({ badges }) {
           const Icon = BADGE_ICONS[badge.key] || IconStar
           return (
             <Tooltip key={badge.key} label={badge.unlocked ? badge.desc : `Locked — ${badge.desc}`}>
-              <GlassCard className={`tv7-badge-card ${badge.unlocked ? 'is-unlocked' : 'is-locked'}`} padding="md">
+              <GlassPanel className={`tv7-badge-card p-5 ${badge.unlocked ? 'is-unlocked' : 'is-locked'}`}>
                 <div className="tv7-badge-icon" aria-hidden="true">
                   <Icon width={20} height={20} />
                 </div>
                 <div className="tv7-badge-label">{badge.label}</div>
-              </GlassCard>
+              </GlassPanel>
             </Tooltip>
           )
         })}

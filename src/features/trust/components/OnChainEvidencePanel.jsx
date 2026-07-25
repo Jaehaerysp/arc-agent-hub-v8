@@ -1,4 +1,5 @@
-import { Panel, Grid } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Grid } from '@/components/ui/grid'
 import { CONTRACTS } from '../../../contracts/registry'
 import { shortAddr, shortHash, formatDate } from '../../../lib/format'
 import { CopyButton } from '../../../ui/CopyButton'

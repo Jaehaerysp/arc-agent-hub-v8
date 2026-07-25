@@ -4,7 +4,8 @@ import { useBalances } from '../../hooks/useBalances'
 import { useNetworkStatus } from '../../hooks/useNetworkStatus'
 import { useTokenBalances } from './hooks/useTokenBalances'
 import { usePortfolio } from './hooks/usePortfolio'
-import { Container, Section } from '../../ui/design-system'
+import { Container } from '@/components/ui/container'
+import { Section } from '@/components/ui/section'
 import { PortfolioHero } from './components/PortfolioHero'
 import { PortfolioSummary } from './components/PortfolioSummary'
 import { PortfolioDashboard } from './components/PortfolioDashboard'
@@ -31,6 +32,11 @@ import { ARC_RPC_URL } from '../../chains/arc'
  * portfolio totals/last-updated state the new Portfolio Dashboard panel
  * needs — it performs no on-chain reads of its own. See
  * walletAnalytics.js for the documented USD-value limitation.
+ *
+ * v9: Container and Section now come from src/components/ui/ (Tailwind
+ * v4 + Motion) instead of the legacy ds-* CSS classes. All hooks, data,
+ * and child component props are untouched — see
+ * docs/migration/06-tasks.md, task W-1.
  */
 export default function WalletPage() {
   const { account, provider, chainId, isArcNetwork, isConnecting, activity, arcExplorer, connect, disconnect, switchToArc } = useWalletContext()

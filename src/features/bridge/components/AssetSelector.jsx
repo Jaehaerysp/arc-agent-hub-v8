@@ -1,4 +1,5 @@
-import { FieldGroup, Select } from '../../../ui/design-system'
+import { FieldGroup } from '@/components/ui/input'
+import { Select } from '@/components/ui/select'
 
 /** Asset Selector — dropdown over `BRIDGE_ASSETS` (USDC/EURC today, grows automatically — see bridgeAssets.js). */
 export function AssetSelector({ assets, selectedKey, disabled, onChange }) {

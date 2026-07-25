@@ -5,7 +5,14 @@ import { useTheme } from '../../app/providers/ThemeProvider'
 import { useToast } from '../../hooks/useToast'
 import { CONTRACTS } from '../../contracts/registry'
 import { ARC_CHAIN_ID, ARC_RPC_URL, ARC_EXPLORER_URL } from '../../chains/arc'
-import { Container, Section, Panel, Tabs, TabPanel, Button, Badge, EmptyState } from '../../ui/design-system'
+import { Container } from '@/components/ui/container'
+import { Section } from '@/components/ui/section'
+import { Panel } from '@/components/ui/panel'
+import { Tabs, TabPanel } from '@/components/ui/tabs'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { EmptyState } from '@/components/ui/empty-state'
+import { cn } from '@/lib/utils'
 import { CopyButton } from '../../ui/CopyButton'
 import { shortAddr } from '../../lib/format'
 import {
@@ -26,15 +33,36 @@ const CATEGORIES = [
 ]
 
 /**
- * Settings v7 (Mission 8) — same business logic as the previous Settings
- * page (theme toggle, export/reset activity, reset agent ID — every
- * handler below is byte-for-byte the same behavior), reorganized into
- * the seven categories the Mission 8 brief names, each inside a premium
- * Panel. Categories with no backing feature yet (Notifications) say so
- * honestly via EmptyState rather than shipping a toggle that does
- * nothing; Security is intentionally informational only, since this app
- * never touches private keys — signing always happens in the browser
- * wallet extension.
+ * Row primitive local to this page — replaces the legacy `.wv7-settings-row`
+ * / `-label` / `-desc` / `-value` classes with Tailwind utilities, matching
+ * wallet-v7.css's values exactly (space-4 gap, space-3 vertical padding,
+ * 1px border, no border on the last row).
+ */
+function SettingsRow({ label, desc, value, action, children }) {
+  return (
+    <div className="flex items-center justify-between gap-4 py-3 border-b border-border last:border-b-0">
+      <div>
+        {label && <div className="text-sm font-medium text-text-primary">{label}</div>}
+        {desc && <div className="mt-0.5 text-xs text-text-muted">{desc}</div>}
+      </div>
+      {(value !== undefined || children || action) && (
+        <div className="inline-flex items-center gap-1.5 text-sm text-text-secondary">
+          {value}
+          {children}
+          {action}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/**
+ * Settings v9 — same business logic as v7 (theme toggle, export/reset
+ * activity, reset agent ID — every handler below is byte-for-byte the same
+ * behavior as the version this replaces), rebuilt on the v9 Tailwind
+ * primitives (Container/Section/Panel/Tabs/Button/Badge/EmptyState) instead
+ * of the ds-* / wv7-* CSS classes. First full-page migration — see
+ * docs/migration/06-tasks.md, task S-1.
  */
 export default function SettingsPage() {
   const wallet = useWalletContext()
@@ -69,52 +97,62 @@ export default function SettingsPage() {
   }
 
   return (
-    <Container size="narrow" className="wv7-settings-page">
+    <Container size="narrow">
       <Section spacing="md">
-        <Tabs tabs={CATEGORIES} active={category} onChange={setCategory} className="wv7-settings-tabs" />
+        <Tabs tabs={CATEGORIES} active={category} onChange={setCategory} className="flex-wrap" />
       </Section>
 
       <Section spacing="md">
         <TabPanel id="general" active={category}>
-          <Panel icon={<IconSettings width={18} height={18} />} title="Local Data" subtitle="Activity logged on this device only" className="wv7-settings-panel">
-            <div className="wv7-settings-row">
-              <div>
-                <div className="wv7-settings-row-label">Export activity</div>
-                <div className="wv7-settings-row-desc">Download your activity log as JSON</div>
-              </div>
-              <Button variant="secondary" size="sm" onClick={handleExportActivity}>Export</Button>
-            </div>
-            <div className="wv7-settings-row">
-              <div>
-                <div className="wv7-settings-row-label">Reset activity</div>
-                <div className="wv7-settings-row-desc">Clear locally stored activity history</div>
-              </div>
-              <Button variant="danger" size="sm" onClick={handleResetActivity}>Reset</Button>
-            </div>
+          <Panel icon={<IconSettings width={18} height={18} />} title="Local Data" subtitle="Activity logged on this device only">
+            <SettingsRow
+              label="Export activity"
+              desc="Download your activity log as JSON"
+              action={<Button variant="secondary" size="sm" onClick={handleExportActivity}>Export</Button>}
+            />
+            <SettingsRow
+              label="Reset activity"
+              desc="Clear locally stored activity history"
+              action={<Button variant="danger" size="sm" onClick={handleResetActivity}>Reset</Button>}
+            />
           </Panel>
         </TabPanel>
 
         <TabPanel id="appearance" active={category}>
-          <Panel icon={<IconSettings width={18} height={18} />} title="Appearance" className="wv7-settings-panel">
-            <div className="wv7-settings-row">
-              <div>
-                <div className="wv7-settings-row-label">Theme</div>
-                <div className="wv7-settings-row-desc">Switch between dark and light mode</div>
-              </div>
-              <div className="wv7-theme-toggle">
-                <button className={theme === 'dark' ? 'is-active' : ''} onClick={() => setTheme('dark')} type="button">
-                  <IconMoon width={13} height={13} /> Dark
-                </button>
-                <button className={theme === 'light' ? 'is-active' : ''} onClick={() => setTheme('light')} type="button">
-                  <IconSun width={13} height={13} /> Light
-                </button>
-              </div>
-            </div>
+          <Panel icon={<IconSettings width={18} height={18} />} title="Appearance">
+            <SettingsRow
+              label="Theme"
+              desc="Switch between dark and light mode"
+              action={
+                <div className="inline-flex gap-0.5 rounded-full border border-border bg-bg-elevated p-[3px]">
+                  <button
+                    type="button"
+                    onClick={() => setTheme('dark')}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition-colors duration-150',
+                      theme === 'dark' ? 'bg-gradient-to-br from-accent to-accent-2 text-white' : 'text-text-muted'
+                    )}
+                  >
+                    <IconMoon width={13} height={13} /> Dark
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTheme('light')}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition-colors duration-150',
+                      theme === 'light' ? 'bg-gradient-to-br from-accent to-accent-2 text-white' : 'text-text-muted'
+                    )}
+                  >
+                    <IconSun width={13} height={13} /> Light
+                  </button>
+                </div>
+              }
+            />
           </Panel>
         </TabPanel>
 
         <TabPanel id="notifications" active={category}>
-          <Panel icon={<IconBell width={18} height={18} />} title="Notifications" className="wv7-settings-panel">
+          <Panel icon={<IconBell width={18} height={18} />} title="Notifications">
             <EmptyState
               icon={<IconBell width={22} height={22} />}
               title="Notifications aren't available yet"
@@ -125,102 +163,111 @@ export default function SettingsPage() {
         </TabPanel>
 
         <TabPanel id="wallet" active={category}>
-          <Panel icon={<IconWallet width={18} height={18} />} title="Wallet" subtitle="Connection and agent identity" className="wv7-settings-panel">
-            <div className="wv7-settings-row">
-              <span className="wv7-settings-row-label">Connected address</span>
-              <span className="wv7-settings-row-value mono">
-                {wallet.account ? shortAddr(wallet.account) : 'Not connected'}
-                {wallet.account && <CopyButton value={wallet.account} label="" />}
-              </span>
-            </div>
-            <div className="wv7-settings-row">
-              <span className="wv7-settings-row-label">Network</span>
-              <span className="wv7-settings-row-value">
-                {wallet.isArcNetwork ? <Badge variant="success" size="sm">Arc Testnet</Badge> : <Badge variant="warning" size="sm">Unexpected chain</Badge>}
-              </span>
-            </div>
-            <div className="wv7-settings-row">
-              <span className="wv7-settings-row-label">Agent ID</span>
-              <span className="wv7-settings-row-value mono">{wallet.agentId ? `#${wallet.agentId}` : 'Unregistered'}</span>
-            </div>
-            <div className="wv7-settings-row">
-              <div>
-                <div className="wv7-settings-row-label">Reset agent ID</div>
-                <div className="wv7-settings-row-desc">Forget the saved agent ID on this device</div>
-              </div>
-              <Button variant="danger" size="sm" onClick={handleResetAgent} disabled={!wallet.agentId}>Reset</Button>
-            </div>
+          <Panel icon={<IconWallet width={18} height={18} />} title="Wallet" subtitle="Connection and agent identity">
+            <SettingsRow
+              label="Connected address"
+              value={
+                <span className="font-mono tabular-nums">
+                  {wallet.account ? shortAddr(wallet.account) : 'Not connected'}
+                </span>
+              }
+              action={wallet.account && <CopyButton value={wallet.account} label="" />}
+            />
+            <SettingsRow
+              label="Network"
+              value={
+                wallet.isArcNetwork
+                  ? <Badge variant="success" size="sm">Arc Testnet</Badge>
+                  : <Badge variant="warning" size="sm">Unexpected chain</Badge>
+              }
+            />
+            <SettingsRow
+              label="Agent ID"
+              value={<span className="font-mono tabular-nums">{wallet.agentId ? `#${wallet.agentId}` : 'Unregistered'}</span>}
+            />
+            <SettingsRow
+              label="Reset agent ID"
+              desc="Forget the saved agent ID on this device"
+              action={
+                <Button variant="danger" size="sm" onClick={handleResetAgent} disabled={!wallet.agentId}>
+                  Reset
+                </Button>
+              }
+            />
           </Panel>
         </TabPanel>
 
         <TabPanel id="security" active={category}>
-          <Panel icon={<IconShield width={18} height={18} />} title="Security" className="wv7-settings-panel">
-            <p className="wv7-settings-note">
+          <Panel icon={<IconShield width={18} height={18} />} title="Security">
+            <p className="mb-4 text-sm leading-relaxed text-text-secondary">
               Arc Agent Hub never stores or transmits your private key. Every transaction is
               signed inside your browser wallet extension (MetaMask, Rabby, etc.); this app only
               ever holds a read-only provider connection and the addresses/hashes it logs locally
               on this device.
             </p>
-            <div className="wv7-settings-row">
-              <span className="wv7-settings-row-label">Signer type</span>
-              <span className="wv7-settings-row-value">Browser wallet only</span>
-            </div>
-            <div className="wv7-settings-row">
-              <span className="wv7-settings-row-label">Local storage</span>
-              <span className="wv7-settings-row-value">Activity log, agent ID, theme, sidebar state</span>
-            </div>
+            <SettingsRow label="Signer type" value="Browser wallet only" />
+            <SettingsRow label="Local storage" value="Activity log, agent ID, theme, sidebar state" />
           </Panel>
         </TabPanel>
 
         <TabPanel id="developer" active={category}>
-          <Panel icon={<IconTools width={18} height={18} />} title="Developer" subtitle="Contract addresses and network config" className="wv7-settings-panel">
-            <div className="wv7-settings-row">
-              <span className="wv7-settings-row-label">Chain ID</span>
-              <span className="wv7-settings-row-value mono">{ARC_CHAIN_ID}</span>
-            </div>
-            <div className="wv7-settings-row">
-              <span className="wv7-settings-row-label">RPC URL</span>
-              <span className="wv7-settings-row-value mono">{ARC_RPC_URL}<CopyButton value={ARC_RPC_URL} label="" /></span>
-            </div>
-            <div className="wv7-settings-row">
-              <span className="wv7-settings-row-label">Explorer</span>
-              <a className="wv7-settings-row-value tx-link" href={ARC_EXPLORER_URL} target="_blank" rel="noopener noreferrer">
-                {ARC_EXPLORER_URL.replace('https://', '')} ↗
-              </a>
-            </div>
-            <div className="wv7-settings-contracts">
+          <Panel icon={<IconTools width={18} height={18} />} title="Developer" subtitle="Contract addresses and network config">
+            <SettingsRow label="Chain ID" value={<span className="font-mono tabular-nums">{ARC_CHAIN_ID}</span>} />
+            <SettingsRow
+              label="RPC URL"
+              value={<span className="font-mono tabular-nums">{ARC_RPC_URL}</span>}
+              action={<CopyButton value={ARC_RPC_URL} label="" />}
+            />
+            <SettingsRow
+              label="Explorer"
+              value={
+                <a
+                  className="font-mono text-xs text-accent-neon border-b border-dashed border-border-hover hover:border-solid"
+                  href={ARC_EXPLORER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {ARC_EXPLORER_URL.replace('https://', '')} ↗
+                </a>
+              }
+            />
+            <div className="mt-2">
               {Object.values(CONTRACTS).map((c) => (
-                <div className="wv7-settings-row" key={c.address}>
-                  <span className="wv7-settings-row-label">{c.label}</span>
-                  <span className="wv7-settings-row-value mono">
-                    {c.address.slice(0, 10)}…{c.address.slice(-6)}
-                    <CopyButton value={c.address} label="" />
-                  </span>
-                </div>
+                <SettingsRow
+                  key={c.address}
+                  label={c.label}
+                  value={
+                    <span className="font-mono tabular-nums">
+                      {c.address.slice(0, 10)}…{c.address.slice(-6)}
+                    </span>
+                  }
+                  action={<CopyButton value={c.address} label="" />}
+                />
               ))}
             </div>
-            <Button variant="secondary" size="sm" onClick={() => navigate('/developer-tools')} style={{ marginTop: 12 }}>
+            <Button variant="secondary" size="sm" onClick={() => navigate('/developer-tools')} className="mt-3">
               Open Developer Tools
             </Button>
           </Panel>
         </TabPanel>
 
         <TabPanel id="about" active={category}>
-          <Panel icon={<IconBook width={18} height={18} />} title="About" className="wv7-settings-panel">
-            <div className="wv7-settings-row">
-              <span className="wv7-settings-row-label">Version</span>
-              <span className="wv7-settings-row-value">{APP_VERSION}</span>
-            </div>
-            <div className="wv7-settings-row">
-              <span className="wv7-settings-row-label">Standard</span>
-              <span className="wv7-settings-row-value">ERC-8004</span>
-            </div>
-            <div className="wv7-settings-row">
-              <span className="wv7-settings-row-label">Source</span>
-              <a className="wv7-settings-row-value tx-link" href={REPO_URL} target="_blank" rel="noopener noreferrer">
-                GitHub ↗
-              </a>
-            </div>
+          <Panel icon={<IconBook width={18} height={18} />} title="About">
+            <SettingsRow label="Version" value={APP_VERSION} />
+            <SettingsRow label="Standard" value="ERC-8004" />
+            <SettingsRow
+              label="Source"
+              value={
+                <a
+                  className="font-mono text-xs text-accent-neon border-b border-dashed border-border-hover hover:border-solid"
+                  href={REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+              }
+            />
           </Panel>
         </TabPanel>
       </Section>

@@ -1,4 +1,5 @@
-import { Panel, Badge } from '../../../ui/design-system'
+import { Panel } from '@/components/ui/panel'
+import { Badge } from '@/components/ui/badge'
 
 /**
  * Overall Trust — the large circular score reused from the same ring

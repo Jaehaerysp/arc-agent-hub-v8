@@ -1,0 +1,55 @@
+/**
+ * Bridges the existing design tokens (src/styles/tokens.css) into Tailwind's
+ * theme, using `@theme inline` so Tailwind generates utilities (bg-accent,
+ * text-text-primary, rounded-radius, font-display, ...) that resolve to the
+ * SAME runtime CSS custom properties the legacy system already uses.
+ *
+ * This means new/migrated components styled with Tailwind utilities share
+ * one source of truth for color/spacing/radius with legacy components —
+ * there is no second, drifting palette. Update tokens.css and both systems
+ * repaint together.
+ *
+ * Only additive: this file does not touch tokens.css, and nothing here can
+ * change the visual output of any element that isn't using one of these
+ * utility classes.
+ */
+@theme inline {
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-card: var(--bg-card);
+  --color-bg-elevated: var(--bg-elevated);
+
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-border-strong: var(--border-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-neon: var(--accent-neon);
+
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-dim: var(--text-dim);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-lg);
+  --radius-full: var(--radius-full);
+
+  --shadow-glow: var(--shadow-glow);
+  --shadow-glow-hover: var(--shadow-glow-hover);
+  --shadow-lg: var(--shadow-lg);
+
+  --ease-out: var(--ease-out);
+  --ease-spring: var(--ease-spring);
+}
