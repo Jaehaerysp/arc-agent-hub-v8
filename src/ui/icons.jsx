@@ -130,3 +130,16 @@ export const IconChevronRight = (p) => (
 export const IconArrowUpRight = (p) => (
   <svg {...base} {...p}><path d="M7 17L17 7M8 7h9v9" /></svg>
 )
+
+// Added for Phase 2E — Trust & Ecosystem (Built on Arc, Reliability
+// Dashboard, Security, Ecosystem visualization) — additive only, does not
+// change any existing icon export above.
+export const IconGlobe = (p) => (
+  <svg {...base} {...p}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.5 3.5 5.7 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.7-3.5-9s1-6.5 3.5-9z" /></svg>
+)
+export const IconLock = (p) => (
+  <svg {...base} {...p}><rect x="4.5" y="10.5" width="15" height="10" rx="2" /><path d="M7.5 10.5V7a4.5 4.5 0 019 0v3.5" /></svg>
+)
+export const IconServer = (p) => (
+  <svg {...base} {...p}><rect x="3" y="4" width="18" height="7" rx="1.5" /><rect x="3" y="13" width="18" height="7" rx="1.5" /><circle cx="7" cy="7.5" r="0.9" fill="currentColor" stroke="none" /><circle cx="7" cy="16.5" r="0.9" fill="currentColor" stroke="none" /></svg>
+)

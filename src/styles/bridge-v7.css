@@ -47,7 +47,7 @@
   font-weight: 700;
   font-family: var(--font-mono);
   letter-spacing: 0;
-  color: #fff;
+  color: var(--text-inverse);
   background: hsl(var(--brg-glyph-hue, 260) 65% 45%);
   pointer-events: none;
 }
@@ -226,7 +226,7 @@
 }
 
 .brg-step.is-current .brg-step-dot {
-  color: #fff;
+  color: var(--text-inverse);
   background: var(--accent);
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-dim);

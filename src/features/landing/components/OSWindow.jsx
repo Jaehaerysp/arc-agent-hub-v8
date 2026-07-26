@@ -1,24 +1,38 @@
+import { createContext, useContext } from 'react'
 import { cn } from '@/lib/utils'
 import { IconBell, IconChevronRight, IconSearch } from '../../../ui/icons'
+import { usePreviewCard } from '../../../hooks/usePreviewCard'
+import { useLiveClock } from '../../../hooks/useLiveTicker'
 
 /**
- * OSWindow — v2 (Phase 2B). Same presentation-only chrome primitive used by
- * every module in ProductWindows.jsx, extended from a simple title-bar card
- * into a small desktop-application shell: title bar → toolbar (breadcrumbs +
- * command palette affordance + notifications) → body → footer status bar.
- * Still just markup/CSS — no state, no routing, nothing wired to the real
- * app's actual CommandPalette.jsx or notification system. The hover-lift
- * treatment reuses the exact values GlassPanel already uses (`interactive`
- * prop in glass-panel.jsx) so it reads as the same design language, not a
- * new one.
+ * OSWindow — v3 (Phase 2C, "Live Product Experience"). Same
+ * presentation-only chrome primitive used by every module in
+ * ProductWindows.jsx; v2 (Phase 2B) built the desktop-shell layout
+ * (title bar → toolbar → body → footer). This pass makes that shell read
+ * as *running* rather than drawn: it now tracks its own on-screen state
+ * (via the same usePreviewCard rig ShowcaseMockups.jsx uses) and exposes
+ * it through OSWindowLiveContext, so the window chrome AND whatever a
+ * given module renders inside it (see ProductWindows.jsx) can pause their
+ * looping animations the moment the window scrolls off screen instead of
+ * ticking away invisibly. Still no state beyond that visibility flag, no
+ * routing, nothing wired to the real app's CommandPalette.jsx or
+ * notification system — purely illustrative motion.
  *
- * New optional props (all additive — existing call sites with just
- * `title`/`live` still render correctly):
- *   breadcrumbs   string[]  — toolbar path, e.g. ['Arc OS', 'Wallet']
- *   status        string    — footer status label, default 'Operational'
- *   network       string    — footer right-side chip, default 'Arc Testnet'
- *   notifications number    — badge count on the bell icon (0 hides the dot)
+ * New in this pass (all additive):
+ *   - a soft "breathing" glow on the border, only while on screen
+ *   - the notification bell badge pings instead of sitting static
+ *   - a live HH:MM:SS clock in the footer status bar (`showClock`, default true)
+ *   - toolbar affordances (search chip, bell) get a hover lift
  */
+
+const OSWindowLiveContext = createContext({ onScreen: false, entered: false })
+
+/** Read the parent OSWindow's on-screen/entered state — for modules in
+ * ProductWindows.jsx that want to pause their own timers off screen. */
+export function useOSWindowLive() {
+  return useContext(OSWindowLiveContext)
+}
+
 export function OSWindow({
   title,
   breadcrumbs = [],
@@ -26,15 +40,21 @@ export function OSWindow({
   status = 'Operational',
   network = 'Arc Testnet',
   notifications = 0,
+  showClock = true,
   className = '',
   bodyClassName = '',
   children,
 }) {
+  const { ref, onScreen, entered } = usePreviewCard()
+  const clock = useLiveClock({ active: onScreen })
+
   return (
     <div
+      ref={ref}
       className={cn(
         'group relative overflow-hidden rounded-2xl border border-border bg-bg-card/60 shadow-glow backdrop-blur-xl',
         'transition-all duration-150 ease-out hover:-translate-y-0.5 hover:border-border-hover hover:shadow-glow-hover',
+        entered && 'osw-breathe',
         className
       )}
     >
@@ -54,7 +74,12 @@ export function OSWindow({
         <span className="ml-2 truncate font-mono text-xs tracking-wide text-text-muted">{title}</span>
         {live && (
           <span className="ml-auto flex shrink-0 items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-success">
-            <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
+            <span className="relative flex h-1.5 w-1.5">
+              {onScreen && (
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
+              )}
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
+            </span>
             Live
           </span>
         )}
@@ -75,21 +100,28 @@ export function OSWindow({
           )}
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-md border border-border/70 bg-bg-elevated/60 px-2 py-1 font-mono text-[10px] text-text-muted sm:flex">
+          <span className="hidden items-center gap-1.5 rounded-md border border-border/70 bg-bg-elevated/60 px-2 py-1 font-mono text-[10px] text-text-muted transition-all duration-150 ease-out hover:-translate-y-px hover:border-border-hover hover:text-text-secondary sm:flex">
             <IconSearch width={11} height={11} />
             <kbd className="font-sans">&#8984;K</kbd>
           </span>
-          <span className="relative flex h-6 w-6 items-center justify-center rounded-md text-text-muted">
+          <span className="relative flex h-6 w-6 items-center justify-center rounded-md text-text-muted transition-all duration-150 ease-out hover:-translate-y-px hover:text-text-secondary">
             <IconBell width={13} height={13} />
             {notifications > 0 && (
-              <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-accent-neon" />
+              <span className="absolute right-1 top-1 flex h-1.5 w-1.5">
+                {onScreen && (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-neon opacity-75" />
+                )}
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-neon" />
+              </span>
             )}
           </span>
         </div>
       </div>
 
       {/* body */}
-      <div className={cn('relative p-5 sm:p-6', bodyClassName)}>{children}</div>
+      <div className={cn('relative p-5 sm:p-6', bodyClassName)}>
+        <OSWindowLiveContext.Provider value={{ onScreen, entered }}>{children}</OSWindowLiveContext.Provider>
+      </div>
 
       {/* footer status bar */}
       <div className="relative flex items-center justify-between border-t border-border/50 bg-bg-elevated/40 px-4 py-2 font-mono text-[10.5px] text-text-muted">
@@ -97,7 +129,10 @@ export function OSWindow({
           <span className="h-1.5 w-1.5 rounded-full bg-success" />
           {status}
         </span>
-        <span>{network}</span>
+        <span className="flex items-center gap-3">
+          {showClock && <span className="hidden tabular-nums text-text-dim sm:inline">{clock}</span>}
+          <span>{network}</span>
+        </span>
       </div>
     </div>
   )

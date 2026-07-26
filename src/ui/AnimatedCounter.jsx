@@ -21,8 +21,15 @@ export function AnimatedCounter({
   className = '',
 }) {
   const ref = useRef(null)
-  const [display, setDisplay] = useState(0)
+  const numberRef = useRef(null)
+  const [visible, setVisible] = useState(false)
   const started = useRef(false)
+
+  const format = (n) =>
+    n.toLocaleString(undefined, {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    })
 
   useEffect(() => {
     const node = ref.current
@@ -34,22 +41,15 @@ export function AnimatedCounter({
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      setDisplay(value)
+      setVisible(true)
       return undefined
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && !started.current) {
-            started.current = true
-            const start = performance.now()
-            const tick = (now) => {
-              const progress = Math.min((now - start) / duration, 1)
-              setDisplay(value * easeOutExpo(progress))
-              if (progress < 1) requestAnimationFrame(tick)
-            }
-            requestAnimationFrame(tick)
+          if (entry.isIntersecting) {
+            setVisible(true)
             observer.unobserve(entry.target)
           }
         })
@@ -59,17 +59,38 @@ export function AnimatedCounter({
 
     observer.observe(node)
     return () => observer.disconnect()
-  }, [value, duration])
+  }, [])
 
-  const formatted = display.toLocaleString(undefined, {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  })
+  useEffect(() => {
+    if (!visible || started.current) return undefined
+    started.current = true
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (prefersReduced) {
+      if (numberRef.current) numberRef.current.textContent = format(value)
+      return undefined
+    }
+
+    const start = performance.now()
+    let frame
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1)
+      if (numberRef.current) numberRef.current.textContent = format(value * easeOutExpo(progress))
+      if (progress < 1) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible, value, duration])
 
   return (
     <span ref={ref} className={className}>
       {prefix}
-      {formatted}
+      <span ref={numberRef}>{format(visible ? value : 0)}</span>
       {suffix}
     </span>
   )

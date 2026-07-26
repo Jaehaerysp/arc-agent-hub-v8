@@ -19,6 +19,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
   const toggleRef = useRef(null)
   const firstLinkRef = useRef(null)
+  const sheetRef = useRef(null)
   const shouldReduceMotion = useReducedMotion()
 
   useEffect(() => {
@@ -35,6 +36,20 @@ export function Navbar() {
       if (e.key === 'Escape') {
         setOpen(false)
         toggleRef.current?.focus()
+        return
+      }
+      if (e.key === 'Tab' && sheetRef.current) {
+        const focusable = sheetRef.current.querySelectorAll('a[href]')
+        if (focusable.length === 0) return
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first.focus()
+        }
       }
     }
     document.addEventListener('keydown', onKeyDown)
@@ -82,8 +97,8 @@ export function Navbar() {
         {open && (
           <motion.div
             id="landing-nav-sheet"
+            ref={sheetRef}
             className="landing-nav-sheet landing-nav-sheet-open"
-            role="menu"
             initial={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
             animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}

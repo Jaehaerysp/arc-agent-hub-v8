@@ -40,6 +40,10 @@
   --text-secondary: #b7b0d4;
   --text-muted: #6f688f;
   --text-dim: #423d5c;
+  /* Text on top of --gradient-brand / solid accent fills (buttons, CTA
+     panels, root nodes) — always white regardless of theme, since the
+     brand gradient itself doesn't change between themes. */
+  --text-inverse: #ffffff;
 
   --font-display: 'Space Grotesk', 'DM Sans', sans-serif;
   --font-body: 'DM Sans', sans-serif;

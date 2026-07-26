@@ -9,8 +9,10 @@ import { FeatureShowcase } from './sections/FeatureShowcase'
 import { TreasurySuite } from './sections/TreasurySuite'
 import { TrustCenter } from './sections/TrustCenter'
 import { DeveloperExperience } from './sections/DeveloperExperience'
+import { TrustEcosystem } from './sections/TrustEcosystem'
 import { PlatformArchitecture } from './sections/PlatformArchitecture'
 import { JoinEcosystem } from './sections/JoinEcosystem'
+import { LaunchCta } from './sections/LaunchCta'
 import { Footer } from './sections/Footer'
 import { CopyrightBar } from './sections/CopyrightBar'
 import { BottomNav } from './sections/BottomNav'
@@ -41,8 +43,10 @@ export default function LandingPage() {
       <TreasurySuite />
       <TrustCenter />
       <DeveloperExperience />
+      <TrustEcosystem />
       <PlatformArchitecture />
       <JoinEcosystem />
+      <LaunchCta />
       <Footer />
       <CopyrightBar />
       <BottomNav />

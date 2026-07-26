@@ -600,7 +600,7 @@
 
 .wv7-theme-toggle button.is-active {
   background: var(--gradient-brand);
-  color: #fff;
+  color: var(--text-inverse);
 }
 
 /* ---------------------------------------------------------------- */
