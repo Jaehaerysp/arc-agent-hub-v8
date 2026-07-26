@@ -1,5 +1,6 @@
 import { Navbar } from './sections/Navbar'
 import { Hero } from './sections/Hero'
+import { ProductShowcase } from './sections/ProductShowcase'
 import { Marquee } from './sections/Marquee'
 import { MissionQuote } from './sections/MissionQuote'
 import { PlatformModules } from './sections/PlatformModules'
@@ -31,6 +32,7 @@ export default function LandingPage() {
     <div className="landing landing-v2">
       <Navbar />
       <Hero />
+      <ProductShowcase />
       <Marquee />
       <MissionQuote />
       <PlatformModules />

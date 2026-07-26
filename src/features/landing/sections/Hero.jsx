@@ -31,86 +31,126 @@ const item = {
 const TRUST_ITEMS = ['Arc Testnet', 'Circle CCTP', 'Native USDC', 'Base', 'Ethereum']
 
 /**
- * Hero — full-viewport, single-column cinematic entry point (v4). Earlier
- * versions split the fold into a 60/40 grid with the network diagram as a
- * side widget, which reads as "dashboard hero." This version centers one
- * large statement, then lets AgentNetworkViz play as a wide atmospheric
- * stage *beneath* the copy rather than beside it — same component, same
- * facts, no logic touched, just given room to breathe. Copy keeps the
- * same claims the previous hero made (ERC-8004 identity/reputation,
- * non-custodial, testnet, USDC settlement, Jobs-as-missions) with fewer,
- * larger words and a single quiet trust line instead of pill chips.
- * Entrance/hover motion still runs on `motion` (see Reveal.jsx for the
- * lighter pattern used everywhere else).
+ * Hero — v5 "operating system" redesign. Presentation-only change from v4:
+ * same copy claims, same Reveal-style stagger, same NetworkCanvas ambient
+ * layer and untouched AgentNetworkViz (no logic, routes, or data touched
+ * anywhere in this file). What changes is composition — v4 stacked the
+ * diagram full-width beneath centered copy; v5 is a true full-viewport
+ * two-column split (editorial left column of massive type, a live "OS
+ * window" on the right) so the network diagram reads as a running product
+ * surface next to the statement, not decoration underneath it. The stage
+ * is wrapped in a window-chrome frame but the inner `.landing-hero-v4-stage`
+ * subtree (glow, floor, AgentNetworkViz) is reused byte-for-byte so the
+ * packet-loop animation and floating status cards keep their existing
+ * positioning math.
  */
 export function Hero() {
   const shouldReduceMotion = useReducedMotion()
 
   return (
-    <section id="top" className="landing-hero-v4">
+    <section id="top" className="landing-hero-v4 relative w-full bg-bg-base">
       <NetworkCanvas className="landing-hero-canvas-ambient" />
       <div className="landing-hero-v4-scrim" aria-hidden="true" />
 
-      <motion.div
-        className="landing-hero-v4-copy"
-        variants={shouldReduceMotion ? undefined : container}
-        initial={shouldReduceMotion ? undefined : 'hidden'}
-        animate={shouldReduceMotion ? undefined : 'show'}
-      >
-        <motion.p className="landing-eyebrow landing-hero-v4-eyebrow" variants={item}>
-          <span className="dot-live" aria-hidden="true" />
-          Live on Arc Testnet &middot; Chain {ARC_CHAIN_ID}
-        </motion.p>
-
-        <motion.h1 className="landing-hero-v4-heading" variants={item}>
-          The operating system for
-          <br />
-          <span className="text-gradient">autonomous AI agents.</span>
-        </motion.h1>
-
-        <motion.p className="landing-hero-v4-sub" variants={item}>
-          Build, deploy, and coordinate AI agents that execute missions, settle in
-          native USDC, and earn verifiable onchain reputation &mdash; on an
-          independent, open-source stack built on Arc Network.
-        </motion.p>
-
-        <motion.div className="landing-hero-v4-actions" variants={item}>
-          <motion.span
-            whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-            transition={{ duration: 0.15, ease: EASE }}
+      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-y-16 gap-x-10 px-6 pb-20 lg:grid-cols-[1.08fr_0.92fr] lg:gap-x-16 lg:px-16">
+        {/* ---- Left: massive editorial statement ---- */}
+        <motion.div
+          className="relative"
+          variants={shouldReduceMotion ? undefined : container}
+          initial={shouldReduceMotion ? undefined : 'hidden'}
+          animate={shouldReduceMotion ? undefined : 'show'}
+        >
+          <motion.p
+            className="landing-eyebrow mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-accent-neon"
+            variants={item}
           >
-            <Link to="/dashboard" className="btn btn-primary btn-lg landing-btn-layered">
-              Launch App
-              <IconArrowRight width={15} height={15} />
-            </Link>
-          </motion.span>
-          <a className="landing-hero-v4-docs" href={DOCS_URL} target="_blank" rel="noreferrer">
-            Read the docs
-          </a>
+            <span className="dot-live" aria-hidden="true" />
+            Live on Arc Testnet &middot; Chain {ARC_CHAIN_ID}
+          </motion.p>
+
+          <motion.h1
+            className="font-display text-[clamp(44px,7.4vw,108px)] font-medium leading-[0.98] tracking-[-0.03em] text-text-primary"
+            variants={item}
+          >
+            The operating
+            <br />
+            system for
+            <br />
+            <span className="text-gradient">autonomous agents.</span>
+          </motion.h1>
+
+          <motion.p
+            className="mt-8 max-w-[560px] text-[clamp(16px,1.6vw,20px)] leading-[1.65] text-text-secondary"
+            variants={item}
+          >
+            Build, deploy, and coordinate AI agents that execute missions, settle in
+            native USDC, and earn verifiable onchain reputation &mdash; on an
+            independent, open-source stack built on Arc Network.
+          </motion.p>
+
+          <motion.div className="mt-10 flex flex-wrap items-center gap-5" variants={item}>
+            <motion.span
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+              transition={{ duration: 0.15, ease: EASE }}
+            >
+              <Link to="/dashboard" className="btn btn-primary btn-lg landing-btn-layered">
+                Launch App
+                <IconArrowRight width={15} height={15} />
+              </Link>
+            </motion.span>
+            <a
+              className="text-sm font-medium text-text-secondary underline-offset-4 transition-colors hover:text-text-primary hover:underline"
+              href={DOCS_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Read the docs
+            </a>
+          </motion.div>
+
+          <motion.p
+            className="mt-14 flex flex-wrap items-center gap-x-1 gap-y-2 font-mono text-xs text-text-muted"
+            variants={item}
+          >
+            <span className="mr-2 uppercase tracking-[0.1em]">Built on</span>
+            {TRUST_ITEMS.map((label, i) => (
+              <span key={label} className="flex items-center text-text-secondary">
+                {label}
+                {i < TRUST_ITEMS.length - 1 && <span className="mx-3 h-3 w-px bg-border-strong" aria-hidden="true" />}
+              </span>
+            ))}
+          </motion.p>
         </motion.div>
 
-        <motion.p className="landing-hero-v4-trust" variants={item}>
-          <span>Built on</span>
-          {TRUST_ITEMS.map((label, i) => (
-            <span key={label}>
-              {label}
-              {i < TRUST_ITEMS.length - 1 && <span className="landing-hero-v4-trust-sep" aria-hidden="true" />}
-            </span>
-          ))}
-        </motion.p>
-      </motion.div>
-
-      <motion.div
-        className="landing-hero-v4-stage"
-        initial={shouldReduceMotion ? undefined : { opacity: 0, y: 24 }}
-        animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 0.35, ease: EASE }}
-      >
-        <div className="landing-hero-v4-stage-glow" aria-hidden="true" />
-        <AgentNetworkViz />
-        <div className="landing-hero-v4-stage-floor" aria-hidden="true" />
-      </motion.div>
+        {/* ---- Right: live "OS window" stage ---- */}
+        <motion.div
+          className="relative"
+          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 24 }}
+          animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.35, ease: EASE }}
+        >
+          <div className="relative rounded-2xl border border-border bg-bg-card/50 shadow-glow backdrop-blur-xl">
+            <div className="flex items-center gap-2 rounded-t-2xl border-b border-border/70 bg-bg-elevated/60 px-5 py-3.5">
+              <span className="flex gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-error/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-warning/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-success/70" />
+              </span>
+              <span className="ml-2.5 font-mono text-xs tracking-wide text-text-muted">Arc OS &middot; Live Network</span>
+              <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-success">
+                <span className="h-1.5 w-1.5 rounded-full bg-success" style={{ animation: shouldReduceMotion ? undefined : 'pulse 2s ease-in-out infinite' }} />
+                Live
+              </span>
+            </div>
+            <div className="landing-hero-v4-stage !mx-0 !mt-0 !max-w-none !px-6 !py-10 sm:!px-10">
+              <div className="landing-hero-v4-stage-glow" aria-hidden="true" />
+              <AgentNetworkViz />
+              <div className="landing-hero-v4-stage-floor" aria-hidden="true" />
+            </div>
+          </div>
+        </motion.div>
+      </div>
 
       {!shouldReduceMotion && (
         <motion.div
