@@ -26,9 +26,11 @@
 
 import logger from '../../../utils/logger'
 
-// TODO: confirm against the actual failing request's host in browser
-// devtools (Network tab) when a swap/quote is attempted. Defaulting to the
-// documented Circle API host as a starting point.
+// Confirmed (not guessed): the installed @circle-fin/app-kit@1.10.0
+// package source (swap.mjs's STABLECOIN_SERVICE_BASE_URL) targets
+// 'https://api.circle.com' for every Swap Kit call — matches the default
+// below. Still overridable via VITE_CIRCLE_SWAP_API_HOST_MATCH if a future
+// SDK version changes this.
 const CIRCLE_HOST_MATCH = import.meta.env.VITE_CIRCLE_SWAP_API_HOST_MATCH || 'api.circle.com'
 
 let installed = false
