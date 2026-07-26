@@ -1,23 +1,51 @@
 import { cn } from '@/lib/utils'
+import { IconBell, IconChevronRight, IconSearch } from '../../../ui/icons'
 
 /**
- * OSWindow — shared "real product window" chrome for the post-hero
- * Product Showcase (see ProductWindows.jsx / ProductShowcase.jsx).
- * Presentation-only primitive: a title bar (status dots + label + a Live
- * pill) over a glass panel body. No data, routing, or contract logic
- * lives here — every window that uses it supplies its own static,
- * clearly-illustrative content the same way ShowcaseMockups.jsx already
- * does elsewhere on this page.
+ * OSWindow — v2 (Phase 2B). Same presentation-only chrome primitive used by
+ * every module in ProductWindows.jsx, extended from a simple title-bar card
+ * into a small desktop-application shell: title bar → toolbar (breadcrumbs +
+ * command palette affordance + notifications) → body → footer status bar.
+ * Still just markup/CSS — no state, no routing, nothing wired to the real
+ * app's actual CommandPalette.jsx or notification system. The hover-lift
+ * treatment reuses the exact values GlassPanel already uses (`interactive`
+ * prop in glass-panel.jsx) so it reads as the same design language, not a
+ * new one.
+ *
+ * New optional props (all additive — existing call sites with just
+ * `title`/`live` still render correctly):
+ *   breadcrumbs   string[]  — toolbar path, e.g. ['Arc OS', 'Wallet']
+ *   status        string    — footer status label, default 'Operational'
+ *   network       string    — footer right-side chip, default 'Arc Testnet'
+ *   notifications number    — badge count on the bell icon (0 hides the dot)
  */
-export function OSWindow({ title, live = true, className = '', bodyClassName = '', children }) {
+export function OSWindow({
+  title,
+  breadcrumbs = [],
+  live = true,
+  status = 'Operational',
+  network = 'Arc Testnet',
+  notifications = 0,
+  className = '',
+  bodyClassName = '',
+  children,
+}) {
   return (
     <div
       className={cn(
-        'relative rounded-2xl border border-border bg-bg-card/60 shadow-glow backdrop-blur-xl',
+        'group relative overflow-hidden rounded-2xl border border-border bg-bg-card/60 shadow-glow backdrop-blur-xl',
+        'transition-all duration-150 ease-out hover:-translate-y-0.5 hover:border-border-hover hover:shadow-glow-hover',
         className
       )}
     >
-      <div className="flex items-center gap-2 rounded-t-2xl border-b border-border/70 bg-bg-elevated/60 px-4 py-3">
+      {/* soft top reflection — pure CSS, no extra DOM cost beyond one gradient layer */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/[0.06] to-transparent"
+        aria-hidden="true"
+      />
+
+      {/* title bar */}
+      <div className="relative flex items-center gap-2 border-b border-border/70 bg-bg-elevated/60 px-4 py-3">
         <span className="flex gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-error/70" />
           <span className="h-2.5 w-2.5 rounded-full bg-warning/70" />
@@ -31,7 +59,46 @@ export function OSWindow({ title, live = true, className = '', bodyClassName = '
           </span>
         )}
       </div>
-      <div className={cn('p-5 sm:p-6', bodyClassName)}>{children}</div>
+
+      {/* toolbar — breadcrumbs + command palette affordance + notifications */}
+      <div className="relative flex items-center gap-3 border-b border-border/50 px-4 py-2.5">
+        <div className="flex min-w-0 flex-1 items-center gap-1 truncate text-xs text-text-muted">
+          {breadcrumbs.length > 0 ? (
+            breadcrumbs.map((crumb, i) => (
+              <span key={crumb} className="flex items-center gap-1">
+                {i > 0 && <IconChevronRight width={11} height={11} className="shrink-0 text-text-dim" />}
+                <span className={i === breadcrumbs.length - 1 ? 'text-text-secondary' : ''}>{crumb}</span>
+              </span>
+            ))
+          ) : (
+            <span>&nbsp;</span>
+          )}
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <span className="hidden items-center gap-1.5 rounded-md border border-border/70 bg-bg-elevated/60 px-2 py-1 font-mono text-[10px] text-text-muted sm:flex">
+            <IconSearch width={11} height={11} />
+            <kbd className="font-sans">&#8984;K</kbd>
+          </span>
+          <span className="relative flex h-6 w-6 items-center justify-center rounded-md text-text-muted">
+            <IconBell width={13} height={13} />
+            {notifications > 0 && (
+              <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-accent-neon" />
+            )}
+          </span>
+        </div>
+      </div>
+
+      {/* body */}
+      <div className={cn('relative p-5 sm:p-6', bodyClassName)}>{children}</div>
+
+      {/* footer status bar */}
+      <div className="relative flex items-center justify-between border-t border-border/50 bg-bg-elevated/40 px-4 py-2 font-mono text-[10.5px] text-text-muted">
+        <span className="flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-success" />
+          {status}
+        </span>
+        <span>{network}</span>
+      </div>
     </div>
   )
 }
@@ -86,6 +153,62 @@ export function WindowRow({ icon: Icon, title, subtitle, value, valueSub, valueT
           </p>
         )}
       </div>
+    </div>
+  )
+}
+
+/** Small status/tone pill — "Validated", "Pending", "Completed", etc. */
+export function WindowBadge({ tone = 'neutral', children }) {
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium',
+        tone === 'success' && 'border-success/30 bg-success/10 text-success',
+        tone === 'accent' && 'border-border/70 bg-[var(--accent-dim)] text-accent-neon',
+        tone === 'warning' && 'border-warning/30 bg-warning/10 text-warning',
+        tone === 'neutral' && 'border-border/70 bg-bg-elevated/60 text-text-secondary'
+      )}
+    >
+      {children}
+    </span>
+  )
+}
+
+/**
+ * Horizontal step timeline — used by Bridge (settlement progress) and
+ * Mission Control (execution stages). `activeIndex` marks the step
+ * currently in progress (pulses); everything before it reads as done,
+ * everything after as pending.
+ */
+export function WindowTimeline({ steps, activeIndex }) {
+  return (
+    <div className="flex items-center">
+      {steps.map((step, i) => {
+        const done = i < activeIndex
+        const active = i === activeIndex
+        return (
+          <div key={step} className="flex flex-1 items-center last:flex-none">
+            <div className="flex flex-col items-center gap-1.5">
+              <span
+                className={cn(
+                  'flex h-6 w-6 items-center justify-center rounded-full border text-[10px] font-medium',
+                  done && 'border-success/40 bg-success/15 text-success',
+                  active && 'border-accent-neon bg-[var(--accent-dim)] text-accent-neon',
+                  !done && !active && 'border-border/70 bg-bg-elevated/50 text-text-dim'
+                )}
+              >
+                {done ? '✓' : i + 1}
+              </span>
+              <span className={cn('whitespace-nowrap text-[10.5px]', active ? 'text-text-secondary' : 'text-text-muted')}>
+                {step}
+              </span>
+            </div>
+            {i < steps.length - 1 && (
+              <span className={cn('mx-1.5 mb-4 h-px flex-1', done ? 'bg-success/40' : 'bg-border/70')} />
+            )}
+          </div>
+        )
+      })}
     </div>
   )
 }
