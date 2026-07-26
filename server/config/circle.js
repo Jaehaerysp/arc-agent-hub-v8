@@ -23,13 +23,10 @@ function required(name) {
 export function getCircleConfig() {
   return {
     kitKey: required('CIRCLE_KIT_KEY'),
-    // Confirmed (not guessed): `STABLECOIN_SERVICE_BASE_URL` in the
-    // installed @circle-fin/app-kit@1.10.0 package source
-    // (node_modules/@circle-fin/app-kit/swap.mjs) is literally
-    // 'https://api.circle.com' — this is the real host the Swap Kit's
-    // quote/swap/status/rates/logs calls target, not a documented default.
-    // Still overridable via CIRCLE_SWAP_API_HOST for a future SDK version
-    // that changes this, or for a staging endpoint.
+    // TODO: confirm against the actual browser Network-tab request once
+    // `npm install` + a live swap attempt shows the failing cross-origin
+    // host. Defaulting to the documented Circle API host as a starting
+    // point — update CIRCLE_SWAP_API_HOST in server/.env if this differs.
     swapApiHost: process.env.CIRCLE_SWAP_API_HOST || 'https://api.circle.com',
   }
 }

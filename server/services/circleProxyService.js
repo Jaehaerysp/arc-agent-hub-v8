@@ -24,34 +24,9 @@ const STRIPPED_RESPONSE_HEADERS = new Set([
   'access-control-allow-methods',
 ])
 
-// Allowlist of the exact Circle Stablecoin Kit API paths this proxy is
-// permitted to forward. Verified directly against the installed
-// `@circle-fin/app-kit@1.10.0` package source (node_modules/@circle-fin/
-// app-kit/swap.mjs — STABLECOIN_SERVICE_BASE_URL + the literal
-// `/v1/stablecoinKits/*` paths it builds URLs from), not guessed from docs.
-// This is the complete set of paths that module calls for the Swap
-// feature's quote/execute/status/rates/telemetry calls — nothing this app
-// needs is excluded, and nothing else is reachable through this proxy.
-const ALLOWED_PROXY_PATHS = new Set([
-  '/v1/stablecoinKits/quote',
-  '/v1/stablecoinKits/swap',
-  '/v1/stablecoinKits/swap/status',
-  '/v1/stablecoinKits/rates',
-  '/v1/stablecoinKits/logs',
-])
-
 function assertProxyablePath(path) {
   if (typeof path !== 'string' || !path.startsWith('/')) {
     const err = new Error('Invalid proxy path')
-    err.isValidationError = true
-    throw err
-  }
-
-  // Compare against the path only — strip any query string before
-  // checking against the allowlist above.
-  const pathname = path.split('?')[0]
-  if (!ALLOWED_PROXY_PATHS.has(pathname)) {
-    const err = new Error('Proxy path not in allowlist')
     err.isValidationError = true
     throw err
   }
@@ -85,23 +60,10 @@ export async function forwardToCircle({ path, method, headers, body }) {
   const url = `${swapApiHost}${path}`
   const forwardHeaders = buildForwardHeaders(headers, kitKey)
 
-  // Never log the real Authorization header — it carries the server-side
-  // kit key. Redact it before this goes to any log sink, regardless of
-  // NODE_ENV/log-level gating, so a future logger change or misconfigured
-  // env var can't turn this into a credential leak.
-  //
-  // Case-insensitive on purpose: the Headers iterator normalizes header
-  // names to lowercase, so checking only the capitalized form would (and
-  // did, until this fix) silently fail to redact anything.
-  const loggableHeaders = Object.fromEntries(forwardHeaders.entries())
-  for (const key of Object.keys(loggableHeaders)) {
-    if (key.toLowerCase() === 'authorization') loggableHeaders[key] = '[redacted]'
-  }
-
   logger.info('Forwarding request to Circle', {
     url,
     method: method || 'GET',
-    headers: loggableHeaders,
+    headers: Object.fromEntries(forwardHeaders.entries()),
     body,
   })
 
