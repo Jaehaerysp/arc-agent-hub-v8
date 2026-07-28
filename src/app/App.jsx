@@ -6,6 +6,14 @@ import { ToastProvider } from '../hooks/useToast'
 import AppLayout from './layout/AppLayout'
 
 const LandingPage = lazy(() => import('../features/landing/LandingPage'))
+const AboutPage = lazy(() => import('../features/legal/AboutPage'))
+const SecurityPage = lazy(() => import('../features/legal/SecurityPage'))
+const RoadmapPage = lazy(() => import('../features/legal/RoadmapPage'))
+const ChangelogPage = lazy(() => import('../features/legal/ChangelogPage'))
+const ContactPage = lazy(() => import('../features/legal/ContactPage'))
+const PrivacyPolicyPage = lazy(() => import('../features/legal/PrivacyPolicyPage'))
+const TermsOfServicePage = lazy(() => import('../features/legal/TermsOfServicePage'))
+const DisclaimerPage = lazy(() => import('../features/legal/DisclaimerPage'))
 const DashboardPage = lazy(() => import('../features/dashboard/DashboardPage'))
 const AgentsPage = lazy(() => import('../features/agents/AgentsPage'))
 const AgentProfilePage = lazy(() => import('../features/agents/AgentProfilePage'))
@@ -37,6 +45,26 @@ export default function App() {
                   </Suspense>
                 }
               />
+              {[
+                ['/about', AboutPage],
+                ['/security', SecurityPage],
+                ['/roadmap', RoadmapPage],
+                ['/changelog', ChangelogPage],
+                ['/contact', ContactPage],
+                ['/privacy', PrivacyPolicyPage],
+                ['/terms', TermsOfServicePage],
+                ['/disclaimer', DisclaimerPage],
+              ].map(([path, Page]) => (
+                <Route
+                  key={path}
+                  path={path}
+                  element={
+                    <Suspense fallback={null}>
+                      <Page />
+                    </Suspense>
+                  }
+                />
+              ))}
               <Route element={<AppLayout />}>
                 <Route path="/dashboard" element={<DashboardPage />} />
                 <Route path="/agents" element={<AgentsPage />} />

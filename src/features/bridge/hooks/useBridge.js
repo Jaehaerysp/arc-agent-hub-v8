@@ -43,10 +43,18 @@ export function useBridge(signer, addActivity) {
   const [messageHash, setMessageHash] = useState(null)
 
   const cancelRef = useRef(false)
+  // Duplicate-request prevention: `status` only reflects in a re-render,
+  // so a fast double-click on Bridge/Resume before that render can start
+  // a second burn (or a second resume) while the first is still in
+  // flight. This ref is checked/set synchronously so the second call is
+  // a no-op regardless of render timing — see useContractWrite.js for
+  // the same pattern used by every other write in this app.
+  const inFlightRef = useRef(false)
   const attestation = useAttestation()
 
   const reset = useCallback(() => {
     cancelRef.current = true
+    inFlightRef.current = false
     setStatus('idle')
     setError(null)
     setSuccess(null)
@@ -118,72 +126,79 @@ export function useBridge(signer, addActivity) {
 
   const runBridge = useCallback(
     async (token, network, amount, recipient) => {
-      cancelRef.current = false
-      setStatus('pending')
-      setError(null)
-      setSuccess(null)
-      setMintTx(null)
-      setMessageHash(null)
+      if (inFlightRef.current) return null
+      inFlightRef.current = true
 
-      const activityMeta = {
-        type: 'bridge',
-        label: `${token.symbol} bridge`,
-        failLabel: 'Bridge failed',
-        detail: `${amount} ${token.symbol} -> ${network.name} (${shortAddr(recipient)})`,
-        sourceNetwork: 'Arc Testnet',
-        destinationNetwork: network.name,
-        amount,
-        tokenSymbol: token.symbol,
+      try {
+        cancelRef.current = false
+        setStatus('pending')
+        setError(null)
+        setSuccess(null)
+        setMintTx(null)
+        setMessageHash(null)
+
+        const activityMeta = {
+          type: 'bridge',
+          label: `${token.symbol} bridge`,
+          failLabel: 'Bridge failed',
+          detail: `${amount} ${token.symbol} -> ${network.name} (${shortAddr(recipient)})`,
+          sourceNetwork: 'Arc Testnet',
+          destinationNetwork: network.name,
+          amount,
+          tokenSymbol: token.symbol,
+        }
+
+        setStatus('submitted')
+        setStatus('confirming')
+
+        const burnResult = await initiateBridge({ signer, token, network, amount, recipient })
+
+        if (cancelRef.current) return null
+
+        if (burnResult.error) {
+          setStatus('failed')
+          setError(burnResult.error)
+          if (addActivity) addActivity({ status: 'failed', detail: burnResult.error, ...activityMeta })
+          return null
+        }
+
+        setStatus('burn_confirmed')
+        setSuccess(burnResult)
+
+        const extracted = extractBurnMessage(burnResult.receipt)
+        if (extracted.error) {
+          // Burn succeeded but we couldn't read the CCTP message back off
+          // its own receipt -- nothing to poll Iris for. Surface as a failed
+          // mint step; the burn itself (and its tx hash) is still shown.
+          setStatus('failed')
+          setError(extracted.error)
+          if (addActivity) addActivity({ status: 'failed', detail: extracted.error, burnTx: burnResult.txHash, ...activityMeta })
+          return { ...burnResult, error: extracted.error }
+        }
+
+        setMessageHash(extracted.messageHash)
+
+        savePendingBridgeSession({
+          burnTx: burnResult.txHash,
+          messageHash: extracted.messageHash,
+          destinationNetworkId: network.id,
+          recipient,
+          assetKey: token.key,
+          amount,
+          activityMeta,
+        })
+
+        return await runPostBurn({
+          burnTx: burnResult.txHash,
+          receipt: burnResult.receipt,
+          messageHash: extracted.messageHash,
+          message: extracted.message,
+          network,
+          activityMeta,
+        })
+      } finally {
+        inFlightRef.current = false
       }
-
-      setStatus('submitted')
-      setStatus('confirming')
-
-      const burnResult = await initiateBridge({ signer, token, network, amount, recipient })
-
-      if (cancelRef.current) return null
-
-      if (burnResult.error) {
-        setStatus('failed')
-        setError(burnResult.error)
-        if (addActivity) addActivity({ status: 'failed', detail: burnResult.error, ...activityMeta })
-        return null
-      }
-
-      setStatus('burn_confirmed')
-      setSuccess(burnResult)
-
-      const extracted = extractBurnMessage(burnResult.receipt)
-      if (extracted.error) {
-        // Burn succeeded but we couldn't read the CCTP message back off
-        // its own receipt -- nothing to poll Iris for. Surface as a failed
-        // mint step; the burn itself (and its tx hash) is still shown.
-        setStatus('failed')
-        setError(extracted.error)
-        if (addActivity) addActivity({ status: 'failed', detail: extracted.error, burnTx: burnResult.txHash, ...activityMeta })
-        return { ...burnResult, error: extracted.error }
-      }
-
-      setMessageHash(extracted.messageHash)
-
-      savePendingBridgeSession({
-        burnTx: burnResult.txHash,
-        messageHash: extracted.messageHash,
-        destinationNetworkId: network.id,
-        recipient,
-        assetKey: token.key,
-        amount,
-        activityMeta,
-      })
-
-      return runPostBurn({
-        burnTx: burnResult.txHash,
-        receipt: burnResult.receipt,
-        messageHash: extracted.messageHash,
-        message: extracted.message,
-        network,
-        activityMeta,
-      })
     },
     [signer, addActivity, runPostBurn]
   )
@@ -193,20 +208,26 @@ export function useBridge(signer, addActivity) {
     async (network) => {
       const session = loadPendingBridgeSession()
       if (!session) return null
+      if (inFlightRef.current) return null
+      inFlightRef.current = true
 
-      cancelRef.current = false
-      setStatus('burn_confirmed')
-      setError(null)
-      setSuccess({ txHash: session.burnTx })
-      setMessageHash(session.messageHash)
+      try {
+        cancelRef.current = false
+        setStatus('burn_confirmed')
+        setError(null)
+        setSuccess({ txHash: session.burnTx })
+        setMessageHash(session.messageHash)
 
-      return runPostBurn({
-        burnTx: session.burnTx,
-        receipt: null,
-        messageHash: session.messageHash,
-        network,
-        activityMeta: session.activityMeta,
-      })
+        return await runPostBurn({
+          burnTx: session.burnTx,
+          receipt: null,
+          messageHash: session.messageHash,
+          network,
+          activityMeta: session.activityMeta,
+        })
+      } finally {
+        inFlightRef.current = false
+      }
     },
     [runPostBurn]
   )

@@ -47,3 +47,47 @@ Out of scope:
 
 Only the latest `main` branch is actively maintained and receives security
 fixes.
+
+## Response headers
+
+`vercel.json` sets a strict header baseline on every route: CSP,
+`Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`,
+`Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, and
+`Cross-Origin-Resource-Policy`.
+
+Two things about the CSP need upkeep:
+
+- **`script-src` uses a hash, not `'unsafe-inline'`.** The one inline
+  `<script type="application/ld+json">` in `index.html` (the SEO
+  structured-data block) is allowed only via a SHA-256 hash of its exact
+  contents. If you edit that JSON-LD block, regenerate the hash — build
+  the app, then run:
+
+  ```js
+  const fs = require('fs'), crypto = require('crypto')
+  const html = fs.readFileSync('dist/index.html', 'utf8')
+  const content = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
+  console.log('sha256-' + crypto.createHash('sha256').update(content, 'utf8').digest('base64'))
+  ```
+
+  and swap the new value into `script-src` in `vercel.json`. A mismatched
+  hash silently breaks structured data (Chrome drops the script instead of
+  throwing a page error), so check DevTools → Console for a CSP violation
+  after any change to that block.
+
+- **`connect-src` is pinned to the *default* RPC/Circle endpoints**
+  (`*.testnet.arc.network`, the six bridge testnet RPCs, `api.circle.com`,
+  `iris-api-sandbox.circle.com`). If you deploy with custom
+  `VITE_RPC_PRIMARY` / `VITE_RPC_SECONDARY` / `VITE_RPC_THIRD` /
+  `VITE_RPC_FALLBACK` values (e.g. a personal QuickNode/dRPC/Blockdaemon
+  URL that isn't under `arc.network`) or a custom
+  `VITE_CIRCLE_SWAP_API_HOST_MATCH`, add that host to `connect-src` too —
+  otherwise the browser will block those requests as CSP violations, not
+  CORS errors, so they'll look like silent network failures.
+
+`style-src` includes `'unsafe-inline'`. This is a deliberate tradeoff, not
+an oversight: Motion (animation) sets `transform`/`opacity` via inline
+`style` attributes, which CSP's `style-src-attr` has no nonce/hash
+mechanism for on arbitrary elements. Style injection is lower severity
+than script injection, so this is a standard accepted tradeoff for apps
+using JS-driven animation — `script-src` has no such exception.

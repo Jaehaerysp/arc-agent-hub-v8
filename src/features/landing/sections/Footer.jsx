@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { IconArrowUpRight } from '../../../ui/icons'
 import { AppLogo } from '../../../ui/AppLogo'
-import { FOOTER_LINKS, BRAND_NOTICE, REPO_URL } from '../landing.data'
+import { FOOTER_LINKS, BRAND_NOTICE, REPO_URL, LICENSE_NAME } from '../landing.data'
 
 function FooterLink({ href, label, external }) {
   if (external) {
@@ -27,8 +27,14 @@ export function Footer() {
             ))}
           </div>
           <div className="landing-footer-v2-col">
-            <span className="landing-footer-v2-heading">Community</span>
-            {FOOTER_LINKS.community.map((l) => (
+            <span className="landing-footer-v2-heading">Resources</span>
+            {FOOTER_LINKS.resources.map((l) => (
+              <FooterLink key={l.label} {...l} />
+            ))}
+          </div>
+          <div className="landing-footer-v2-col">
+            <span className="landing-footer-v2-heading">Legal</span>
+            {FOOTER_LINKS.legal.map((l) => (
               <FooterLink key={l.label} {...l} />
             ))}
           </div>
@@ -38,12 +44,16 @@ export function Footer() {
       <div className="landing-shell-wide landing-footer-v2-legal">
         <div className="landing-footer-v2-brand">
           <AppLogo variant="horizontal" size={28} />
-          <span className="landing-footer-v2-brand-line">Built on Arc Network</span>
+          <span className="landing-footer-v2-brand-line">Built on Arc &middot; Powered by Circle CCTP</span>
         </div>
         <p className="landing-footer-v2-notice">
           {BRAND_NOTICE}{' '}
           <a href={`${REPO_URL}#-brand-notice`} target="_blank" rel="noreferrer">
             Read the full Brand Notice
+          </a>
+          . Open source under the {LICENSE_NAME} License &mdash;{' '}
+          <a href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noreferrer">
+            view the license
           </a>
           .
         </p>

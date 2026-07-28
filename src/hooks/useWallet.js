@@ -75,6 +75,14 @@ export function useWallet() {
       return
     }
 
+    // Duplicate-request prevention: `eth_requestAccounts` while a prior
+    // request is still awaiting the person's response makes MetaMask
+    // reject the second call with a -32002 ("already processing")
+    // error instead of queueing it. `isConnecting` is state (so it lags
+    // a render behind a fast double-click on Connect), so check it here
+    // synchronously rather than relying on the button being disabled yet.
+    if (isConnecting) return
+
     setIsConnecting(true)
     setError(null)
 
@@ -95,11 +103,17 @@ export function useWallet() {
         await switchToArc()
       }
     } catch (e) {
-      setError(e?.reason || e?.shortMessage || e?.message || 'Wallet connection failed')
+      if (e?.code === -32002) {
+        setError('A connection request is already pending — check your wallet extension.')
+      } else if (e?.code === 4001) {
+        setError('Connection request rejected in your wallet.')
+      } else {
+        setError(e?.reason || e?.shortMessage || e?.message || 'Wallet connection failed')
+      }
     } finally {
       setIsConnecting(false)
     }
-  }, [switchToArc])
+  }, [isConnecting, switchToArc])
 
   const disconnect = useCallback(() => {
     clearSession()

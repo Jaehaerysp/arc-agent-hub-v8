@@ -97,6 +97,14 @@ export async function initiateBridge({
       ethers.formatUnits(balance, token.decimals)
     );
 
+    if (balance < parsedAmount) {
+      // Fail before spending a signature on approve()/depositForBurn() —
+      // both would revert on-chain anyway, but only after the person
+      // already confirmed a transaction in their wallet and paid (or
+      // tried to pay) gas for it.
+      return { error: "Insufficient balance" };
+    }
+
     const allowance = await tokenContract.allowance(
       wallet,
       config.tokenMessenger
@@ -108,47 +116,58 @@ export async function initiateBridge({
     );
 
     //---------------------------------------------------
-    // Approve
+    // Approve (skipped if an existing allowance already covers this
+    // bridge amount — a prior bridge of the same token can easily have
+    // left an allowance in place, and forcing a fresh approve() every
+    // time costs the person an extra signature + gas for no reason,
+    // widens the window for something to go wrong, and is itself a
+    // needless duplicate request against the chain.)
     //---------------------------------------------------
 
-    logger.log("Submitting Approve...");
+    if (allowance >= parsedAmount) {
+      logger.log(
+        "Existing allowance already covers this amount -- skipping approve()"
+      );
+    } else {
+      logger.log("Submitting Approve...");
 
-    const approveTx =
-      await tokenContract.approve(
-        config.tokenMessenger,
-        parsedAmount
+      const approveTx =
+        await tokenContract.approve(
+          config.tokenMessenger,
+          parsedAmount
+        );
+
+      logger.log(
+        "Approve TX:",
+        approveTx.hash
       );
 
-    logger.log(
-      "Approve TX:",
-      approveTx.hash
-    );
+      const approveReceipt =
+        await approveTx.wait();
 
-    const approveReceipt =
-      await approveTx.wait();
-
-    logger.log(
-      "Approve Confirmed:",
-      approveReceipt.hash
-    );
-
-    //---------------------------------------------------
-    // Verify Allowance
-    //---------------------------------------------------
-
-    const newAllowance =
-      await tokenContract.allowance(
-        wallet,
-        config.tokenMessenger
+      logger.log(
+        "Approve Confirmed:",
+        approveReceipt.hash
       );
 
-    logger.log(
-      "Allowance After Approve:",
-      ethers.formatUnits(
-        newAllowance,
-        token.decimals
-      )
-    );
+      //---------------------------------------------------
+      // Verify Allowance
+      //---------------------------------------------------
+
+      const newAllowance =
+        await tokenContract.allowance(
+          wallet,
+          config.tokenMessenger
+        );
+
+      logger.log(
+        "Allowance After Approve:",
+        ethers.formatUnits(
+          newAllowance,
+          token.decimals
+        )
+      );
+    }
 
     //---------------------------------------------------
     // Bridge Contract

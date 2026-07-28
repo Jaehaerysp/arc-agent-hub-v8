@@ -745,15 +745,29 @@ export const FINAL_CTA_LINKS = [
 ]
 
 // --- Footer ---
+// Three columns: Platform (the app itself), Resources (developer/trust
+// surfaces — GitHub, Docs, Security, Contact per Workstream 2), and Legal
+// (the standalone pages under src/features/legal/). Every href here is a
+// real route wired up in src/app/App.jsx or a real external URL — nothing
+// here should ever 404 or silently redirect.
 export const FOOTER_LINKS = {
   platform: [
     { label: 'Dashboard', href: '/dashboard' },
-    { label: 'Marketplace', href: '/marketplace' },
-    { label: 'Arc Network Docs', href: DOCS_URL, external: true },
+    { label: 'Marketplace', href: '/agents' },
+    { label: 'About', href: '/about' },
+    { label: 'Roadmap', href: '/roadmap' },
   ],
-  community: [
+  resources: [
     { label: 'GitHub', href: REPO_URL, external: true },
-    { label: 'Arc Testnet RPC', href: ARC_RPC_URL, external: true },
+    { label: 'Documentation', href: DOCS_URL, external: true },
+    { label: 'Security', href: '/security' },
+    { label: 'Changelog', href: '/changelog' },
+    { label: 'Contact', href: '/contact' },
+  ],
+  legal: [
+    { label: 'Privacy Policy', href: '/privacy' },
+    { label: 'Terms of Service', href: '/terms' },
+    { label: 'Disclaimer', href: '/disclaimer' },
   ],
 }
 

@@ -2,16 +2,58 @@
 <!--
   ARC_AGENT_HUB — sitemap.xml
 
-  Only the public landing page is listed. Every other route
-  (/dashboard, /agents, /jobs, /trust, /wallet, etc.) renders the same
-  client-side app shell behind a "connect wallet" prompt and has no
-  distinct server-rendered content to index, so listing them would add
-  noise rather than SEO value.
+  The landing page plus the standalone trust/legal/production pages
+  (About, Security, Roadmap, Changelog, Contact, Privacy, Terms,
+  Disclaimer) are listed, since each renders distinct static content.
+  Every other route (/dashboard, /agents, /jobs, /trust, /wallet, etc.)
+  renders the same client-side app shell behind a "connect wallet"
+  prompt and has no distinct server-rendered content to index, so
+  listing them would add noise rather than SEO value.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://arcagenthub.xyz/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://arcagenthub.xyz/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://arcagenthub.xyz/security</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://arcagenthub.xyz/roadmap</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://arcagenthub.xyz/changelog</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://arcagenthub.xyz/contact</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://arcagenthub.xyz/privacy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://arcagenthub.xyz/terms</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://arcagenthub.xyz/disclaimer</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
 </urlset>

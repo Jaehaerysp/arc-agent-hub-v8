@@ -49,3 +49,4 @@
 @import "./trust-v7.css" layer(legacy);
 @import "./wallet-v7.css" layer(legacy);
 @import "./bridge-v7.css" layer(legacy);
+@import "./legal.css" layer(legacy);

@@ -24,6 +24,7 @@ import { getCommerceContract, getUsdcContract } from './contracts'
 import { AGENTIC_COMMERCE_ADDRESS, DEFAULT_JOB_EXPIRY_SECONDS, ZERO_ADDRESS } from './constants'
 import { hashText, formatJob } from './helpers'
 import { getReadProvider } from '../rpc/ethersAdapter'
+import logger from '../../utils/logger'
 
 // Reads in this file (getJob / getUsdcAllowance / listJobsForAccount) used
 // to hand-roll their own rate-limit retry here because they all went
@@ -192,7 +193,11 @@ export async function listJobsForAccount(_signerOrProvider, account) {
         createdAt: null,
       })
     } catch (err) {
-      console.error("Failed Job", jobId, err)
+      // Dev-gated, matching every other blockchain-read failure in this
+      // app (see utils/logger.js) — one job in a listing failing to
+      // decode/fetch shouldn't spam the production console for every
+      // visitor, only surface while developing.
+      logger.error('Failed to load job', jobId, err)
     }
   }
 

@@ -41,6 +41,10 @@ export function useSwap(account, addActivity) {
   const [status, setStatus] = useState('idle') // idle | pending | success | error
   const [error, setError] = useState(null)
   const [success, setSuccess] = useState(null)
+  // Same synchronous re-entrancy guard useBridge/useContractWrite use —
+  // `status` only updates on the next render, so this ref is what
+  // actually stops a double-click on Swap from firing `executeSwap` twice.
+  const swapInFlightRef = useRef(false)
 
   const isValid = Boolean(
     account && tokenIn && tokenOut && tokenIn.key !== tokenOut.key && amountIn && Number(amountIn) > 0
@@ -99,6 +103,7 @@ export function useSwap(account, addActivity) {
   }, [isValid, tokenIn, tokenOut, amountIn, slippageBps])
 
   const reset = useCallback(() => {
+    swapInFlightRef.current = false
     setStatus('idle')
     setError(null)
     setSuccess(null)
@@ -106,46 +111,52 @@ export function useSwap(account, addActivity) {
 
   const runSwap = useCallback(async () => {
     if (!tokenIn || !tokenOut) return null
+    if (swapInFlightRef.current) return null
+    swapInFlightRef.current = true
 
     setStatus('pending')
     setError(null)
     setSuccess(null)
 
-    const activityMeta = {
-      type: 'swap',
-      label: `${tokenIn.symbol} → ${tokenOut.symbol} swap`,
-      failLabel: 'Swap failed',
-      detail: `${amountIn} ${tokenIn.symbol} → ${tokenOut.symbol}`,
-      tokenIn: tokenIn.symbol,
-      tokenOut: tokenOut.symbol,
-      amountIn,
-      wallet: shortAddr(account),
-    }
-
-    const result = await executeSwap({ account, tokenIn, tokenOut, amountIn, slippageBps })
-
-    if (result.error) {
-      setStatus('error')
-      setError(result.error)
-      if (addActivity) {
-        addActivity({ status: 'error', detail: result.error, ...activityMeta })
+    try {
+      const activityMeta = {
+        type: 'swap',
+        label: `${tokenIn.symbol} → ${tokenOut.symbol} swap`,
+        failLabel: 'Swap failed',
+        detail: `${amountIn} ${tokenIn.symbol} → ${tokenOut.symbol}`,
+        tokenIn: tokenIn.symbol,
+        tokenOut: tokenOut.symbol,
+        amountIn,
+        wallet: shortAddr(account),
       }
-      return null
+
+      const result = await executeSwap({ account, tokenIn, tokenOut, amountIn, slippageBps })
+
+      if (result.error) {
+        setStatus('error')
+        setError(result.error)
+        if (addActivity) {
+          addActivity({ status: 'error', detail: result.error, ...activityMeta })
+        }
+        return null
+      }
+
+      setStatus('success')
+      setSuccess(result)
+
+      if (addActivity) {
+        addActivity({
+          status: 'success',
+          txHash: result.txHash,
+          amountOut: result.amountOut,
+          ...activityMeta,
+        })
+      }
+
+      return result
+    } finally {
+      swapInFlightRef.current = false
     }
-
-    setStatus('success')
-    setSuccess(result)
-
-    if (addActivity) {
-      addActivity({
-        status: 'success',
-        txHash: result.txHash,
-        amountOut: result.amountOut,
-        ...activityMeta,
-      })
-    }
-
-    return result
   }, [account, tokenIn, tokenOut, amountIn, slippageBps, addActivity])
 
   return {

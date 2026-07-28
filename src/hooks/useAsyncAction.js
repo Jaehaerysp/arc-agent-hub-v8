@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
+import { friendlyTxErrorMessage } from '../lib/errors/txErrors'
 
 /**
  * Same loading/error/success/reset shape as useContractWrite, generalized to
@@ -12,12 +13,21 @@ export function useAsyncAction() {
   const [error, setError] = useState(null)
   const [success, setSuccess] = useState(null)
 
+  // Same synchronous re-entrancy guard as useContractWrite — see its
+  // comment for why a ref (not just the `loading` state) is needed to
+  // stop a double-click/double-tap from starting the wrapped async
+  // function twice.
+  const inFlightRef = useRef(false)
+
   const reset = useCallback(() => {
     setError(null)
     setSuccess(null)
   }, [])
 
   const run = useCallback(async (fn) => {
+    if (inFlightRef.current) return null
+    inFlightRef.current = true
+
     setLoading(true)
     setError(null)
     setSuccess(null)
@@ -27,11 +37,12 @@ export function useAsyncAction() {
       setSuccess(result)
       return result
     } catch (e) {
-      const msg = e?.reason || e?.shortMessage || e?.message || 'Transaction failed'
+      const msg = friendlyTxErrorMessage(e)
       setError(msg)
       return null
     } finally {
       setLoading(false)
+      inFlightRef.current = false
     }
   }, [])
 
