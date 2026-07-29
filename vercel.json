@@ -15,7 +15,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-6W34X8eVgpBXY72H6boMYrTPXDC/syLoTQSKod811tM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://*.testnet.arc.network https://sepolia.base.org https://ethereum-sepolia-rpc.publicnode.com https://sepolia-rollup.arbitrum.io https://sepolia.optimism.io https://api.avax-test.network https://rpc-amoy.polygon.technology https://api.circle.com https://iris-api-sandbox.circle.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-6W34X8eVgpBXY72H6boMYrTPXDC/syLoTQSKod811tM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.testnet.arc.network https://sepolia.base.org https://ethereum-sepolia-rpc.publicnode.com https://sepolia-rollup.arbitrum.io https://sepolia.optimism.io https://api.avax-test.network https://rpc-amoy.polygon.technology https://api.circle.com https://iris-api-sandbox.circle.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
         },
         {
           "key": "Strict-Transport-Security",
@@ -35,7 +35,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), hid=(), serial=(), bluetooth=(), midi=(), interest-cohort=()"
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), hid=(), serial=(), bluetooth=(), midi=()"
         },
         {
           "key": "Cross-Origin-Opener-Policy",
