@@ -14,6 +14,11 @@
  * utility classes.
  */
 @theme inline {
+  /* Landing surfaces intentionally share the app token bridge. */
+  --color-landing-paper: #08090d;
+  --color-landing-surface: #10131b;
+  --color-landing-accent: #c7ff4a;
+  --color-landing-violet: #9b8cff;
   --color-bg-base: var(--bg-base);
   --color-bg-surface: var(--bg-surface);
   --color-bg-card: var(--bg-card);
